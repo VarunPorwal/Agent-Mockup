@@ -26,6 +26,9 @@ const NAV = [
   { href: "/payments", label: "Payments", Icon: Landmark }, { href: "/follow-ups", label: "Follow-ups", Icon: CalendarClock }, { href: "/learned", label: "Learned", Icon: BookOpenCheck },
 ];
 
+/** The sidebar groups: what Meera works through, then what the agent runs. */
+const GROUPS = [["Work", NAV.slice(0, 4)], ["Agent", NAV.slice(4)]] as const;
+
 function Backdrop({ clear, left }: { clear: boolean; left: number }) {
   const fog = Math.min(1, left / startingDecisions);
   return (
@@ -37,11 +40,11 @@ function Backdrop({ clear, left }: { clear: boolean; left: number }) {
 }
 
 function AgentControls({ dark }: { dark?: boolean }) {
-  const cls = cn("w-full justify-start px-3", dark && "text-white/95 hover:bg-white/12 hover:text-white focus-visible:outline-white");
+  const cls = cn("w-full justify-start gap-2.5 px-3", dark && "text-white/95 hover:bg-white/12 hover:text-white focus-visible:outline-white");
   const w = useWorld(); const { dispatch, reset } = useStore();
   return (
     <div className="space-y-1">
-      <p className="flex items-center gap-2 px-3 py-1.5"><span aria-hidden className={cn("size-2 rounded-full", w.pausedAll ? "bg-[#e2b35f]" : "bg-[#6cc495]")} />Agent {w.pausedAll ? "paused" : "active"}</p>
+      <p className="flex h-9 items-center gap-2.5 px-3"><span aria-hidden className="grid size-[16px] place-items-center"><span className={cn("size-2 rounded-full", w.pausedAll ? "bg-[#e2b35f]" : "bg-[#6cc495]")} /></span>Agent {w.pausedAll ? "paused" : "active"}</p>
       <Button variant="ghost" className={cls} onClick={() => dispatch({ type: "pause", paused: !w.pausedAll }, w.pausedAll ? "Follow-ups are running again." : "All follow-ups are paused. I'll still read replies and match payments.")}>
         {w.pausedAll ? <Play size={16} /> : <Pause size={16} />}{w.pausedAll ? "Resume" : "Pause all"}<span className="sr-only"> follow-ups</span></Button>
       <Button variant="ghost" className={cls} onClick={reset}><RotateCcw size={16} />Reset demo</Button>
@@ -100,24 +103,28 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       <nav aria-label="Main" className="fixed inset-y-0 left-0 z-30 hidden w-[13rem] flex-col overflow-hidden border-r border-line bg-surface px-3 pt-6 pb-4 lg:flex">
         <Link href="/today" className="group flex items-center gap-2.5 px-3 font-serif text-[1.25rem]/8"><span className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><Mark dark /></span>ProcWing</Link>
-        <ul className="mt-8 space-y-1">
-          {NAV.map(({ href, label, Icon }) => (
-            <li key={href}><Link href={href} aria-current={active(href) ? "page" : undefined} className={cn("tap group flex h-11 items-center gap-3 rounded-control px-3", active(href) ? "night font-medium text-white shadow-raised" : "edge text-muted hover:bg-soft hover:text-ink")}>
+        <div className="mt-6 space-y-5">{GROUPS.map(([group, items]) => (
+          <div key={group}>
+            <p id={`nav-${group}`} className="px-3 pb-1.5 text-small font-medium text-muted">{group}</p>
+            <ul aria-labelledby={`nav-${group}`} className="space-y-0.5">{items.map(({ href, label, Icon }) => (
+              <li key={href}><Link href={href} aria-current={active(href) ? "page" : undefined} className={cn("tap group flex h-9 items-center gap-3 rounded-control px-3", active(href) ? "night font-medium text-white shadow-raised" : "edge text-muted hover:bg-soft hover:text-ink")}>
               <Icon size={18} strokeWidth={1.75} aria-hidden className="transition-transform duration-200 ease-out group-hover:scale-110" /><span className="flex-1 transition-transform duration-200 ease-out group-hover:translate-x-0.5">{label}</span>
               {href === "/today" && <span data-testid="today-count" aria-label={plural(n, "decision")} className={cn("min-w-6 rounded-full px-1.5 text-center text-small leading-5 font-medium", n ? (active(href) ? "bg-white text-ink" : "bg-ink text-white") : "bg-received-bg text-received")}>{n}</span>}
-            </Link></li>
-          ))}
-        </ul>
+            </Link></li>))}</ul>
+          </div>))}
+        </div>
         <div className="relative mt-auto rounded-table night p-1.5 text-white shadow-raised [@media(max-height:560px)]:hidden"><AgentControls dark /></div>
       </nav>
 
-      <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-surface px-4 lg:static lg:mr-7 lg:ml-[14.75rem] lg:h-auto lg:border-0 lg:bg-transparent lg:px-0 lg:pt-5">
+      <header className="sticky top-0 z-20 border-b border-line bg-surface px-4 lg:static lg:mr-7 lg:ml-[14.75rem] lg:h-auto lg:border-0 lg:bg-transparent lg:px-0 lg:pt-5">
+        <div className="mx-auto flex h-14 max-w-[1360px] items-center gap-3 lg:h-auto">
         <Link href="/today" className="flex items-center gap-2 font-serif text-section lg:hidden"><Mark dark /><span className="max-sm:sr-only">ProcWing</span></Link>
         <button type="button" onClick={() => set({ ask: true })} className="tap flex h-10 min-w-0 flex-1 items-center gap-2 rounded-control bg-soft px-3 text-left text-muted hover:text-ink md:max-w-xs lg:border lg:border-[#d9deda] lg:hover:border-ink lg:bg-surface lg:shadow-raised">
           <Search size={16} className="shrink-0" aria-hidden /><span className="flex-1 truncate">Search or ask</span><span className="hidden gap-1 md:flex"><Kbd>Ctrl</Kbd><Kbd>K</Kbd></span></button>
         <span className="ml-auto hidden md:block">Tue, 22 Dec 2026</span>
         <span role="img" aria-label="Signed in as Meera" className="grid size-9 shrink-0 place-items-center rounded-full bg-ink font-medium text-white max-lg:hidden">M</span>
         <button type="button" aria-label="More" onClick={() => set({ more: true })} className="tap grid size-10 shrink-0 place-items-center rounded-control hover:bg-ink/6 lg:hidden"><Menu size={20} /></button>
+        </div>
       </header>
 
       <main id="main" key={path} tabIndex={-1} className={cn("mx-auto animate-page px-4 pb-28 outline-none lg:mr-7 lg:ml-[14.75rem] lg:px-0 lg:pb-12", s.panel && !today && "xl:mr-[444px]")}>
