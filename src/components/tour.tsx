@@ -21,7 +21,7 @@ export function Tour() {
   }, [i, path, router, s, set]);
   const last = i === STEPS.length - 1;
   return (
-    <section aria-label="Tour" aria-live="polite" className="fixed bottom-20 left-4 z-55 w-[min(380px,calc(100vw-32px))] animate-pop rounded-glass bg-surface p-5 shadow-[0_16px_48px_rgba(20,35,59,.24),0_0_0_1px_rgba(20,35,59,.08)] lg:bottom-5 lg:left-[228px]">
+    <section aria-label="Tour" aria-live="polite" className="fixed bottom-20 left-4 z-55 w-[min(380px,calc(100vw-32px))] animate-pop rounded-glass bg-surface p-5 shadow-[0_16px_48px_rgba(11,24,18,.24),0_0_0_1px_rgba(11,24,18,.08)] lg:bottom-5 lg:left-[228px]">
       <p className="text-small text-muted">Step {i + 1} of {STEPS.length}</p><h2 className="mt-1 text-section font-semibold">{s.title}</h2><p className="mt-1 text-ink">{s.text}</p>
       <div className="mt-4 flex gap-2"><Button variant="primary" onClick={() => (last ? set({ tour: null, ask: true }) : set({ tour: i + 1 }))}>{last ? "Open Ask" : "Next"}</Button>{i > 0 && <Button onClick={() => set({ tour: i - 1 })}>Back</Button>}<Button variant="ghost" className="ml-auto" onClick={() => set({ tour: null })}>End tour</Button></div>
     </section>

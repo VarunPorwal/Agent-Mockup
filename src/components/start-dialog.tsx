@@ -33,7 +33,7 @@ export function StartDialog() {
       <div className="grid gap-3 sm:grid-cols-2">
         <div><span className="text-small text-muted">Who</span>
           <div className="mt-1 flex rounded-control border border-line p-0.5">{(["preset", "group", "customer", "invoice"] as const).filter((x) => x !== "preset" || preset).map((x) => (
-            <button key={x} type="button" aria-pressed={by === x} onClick={() => setBy(x)} className={cn("tap h-8 flex-1 rounded-[4px] px-1 text-[14px]", by === x ? "bg-ink font-medium text-white" : "text-muted hover:text-ink")}>{x === "preset" ? "Selected" : x === "group" ? "A group" : x === "customer" ? "Customer" : "Invoice"}</button>))}</div>
+            <button key={x} type="button" aria-pressed={by === x} onClick={() => setBy(x)} className={cn("tap h-8 flex-1 rounded-[4px] px-1 text-[13px]", by === x ? "bg-ink font-medium text-white" : "text-muted hover:text-ink")}>{x === "preset" ? "Selected" : x === "group" ? "A group" : x === "customer" ? "Customer" : "Invoice"}</button>))}</div>
         </div>
         <label className="text-small text-muted">Plan<select className={cn(inputClass, "mt-1")} value={planId} onChange={(e) => setPlan(e.target.value)}>{w.plans.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
       </div>
@@ -46,8 +46,8 @@ export function StartDialog() {
 
       <h3 className="mt-5 mb-1 font-semibold">Will get an email <span className="font-normal text-muted">{send.length}</span></h3>
       {send.length ? <ul className="divide-y divide-line rounded-table border border-line">{send.map((r) => (
-        <li key={r.invoice.id} className="flex items-center gap-4 px-4 py-2.5"><span className="min-w-0 flex-1"><span className="block truncate"><span className="font-medium">{r.invoice.customer}</span> <span className="text-muted">{r.invoice.id}, {inr(r.invoice.open)}</span></span><span className="block text-[14px] text-pencil">{r.why}</span></span>
-          <span className="text-right text-[14px]"><span className="block font-medium">{first.name}</span><span className="text-muted">{first.freedom === "auto" ? (first.day ? `In ${plural(first.day, "day")}` : "Now") : first.freedom === "ask" ? "Asks you first" : "Suggests only"}</span></span>
+        <li key={r.invoice.id} className="flex items-center gap-4 px-4 py-2.5"><span className="min-w-0 flex-1"><span className="block truncate"><span className="font-medium">{r.invoice.customer}</span> <span className="text-muted">{r.invoice.id}, {inr(r.invoice.open)}</span></span><span className="block text-[13px] text-pencil">{r.why}</span></span>
+          <span className="text-right text-[13px]"><span className="block font-medium">{first.name}</span><span className="text-muted">{first.freedom === "auto" ? (first.day ? `In ${plural(first.day, "day")}` : "Now") : first.freedom === "ask" ? "Asks you first" : "Suggests only"}</span></span>
           {r.canInclude && <Button size="sm" variant="ghost" onClick={() => toggle(r.invoice.id)}>Skip</Button>}</li>))}</ul> : <p className="text-muted">No one.</p>}
       <h3 className="mt-5 mb-1 font-semibold">Skipped, and why <span className="font-normal text-muted">{skip.length}</span></h3>
       {skip.length ? <ul className="divide-y divide-line rounded-table border border-line">{skip.map((r) => (

@@ -26,8 +26,8 @@ function RuleRow({ rule: r }: { rule: Rule }) {
   const effect = settled.length ? `${settled.map((x) => `${customerById[x.customerId].short}'s “${x.text}”`).join(", ")} comes back to you, because this rule settled it.` : "";
   return (
     <li data-rule={r.id} className={cn("sheet flex flex-col p-5", r.isNew && "ring-2 ring-pine/50")}>
-      <div className="flex min-h-6 items-center justify-between gap-2"><span className="text-[14px] text-muted">{r.scope === "all" ? "For everyone" : `For ${customerById[r.scope].name}`}</span>{r.isNew && <Chip tint="received">New today</Chip>}{!r.on && <Chip tint="plain">Off</Chip>}</div>
-      <blockquote className="mt-3 line-clamp-2 font-serif text-[20px]/7 break-words text-pine">“{r.quote}”</blockquote>
+      <div className="flex min-h-6 items-center justify-between gap-2"><span className="text-[13px] text-muted">{r.scope === "all" ? "For everyone" : `For ${customerById[r.scope].name}`}</span>{r.isNew && <Chip tint="received">New today</Chip>}{!r.on && <Chip tint="plain">Off</Chip>}</div>
+      <blockquote className="mt-3 line-clamp-2 font-serif text-[18px]/7 break-words text-pine">“{r.quote}”</blockquote>
       <p className={cn("mt-3 font-medium", !r.on && "text-muted")}>{r.text}</p>
       <p className="mt-1 text-muted">Used {r.used === 1 ? "once" : `${r.used} times`}</p>
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="mt-3 inline-flex w-fit items-center gap-1 text-promised hover:underline"><ChevronRight size={14} aria-hidden className={cn("transition-transform duration-150", open && "rotate-90")} />Where this came from</button>

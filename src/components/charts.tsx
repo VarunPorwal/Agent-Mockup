@@ -6,7 +6,7 @@ import type { World } from "@/lib/world";
 /* Small hand-made charts. Every number comes from derive(), and every chart sits next to the same figures as text. */
 
 export interface Slice { id: string; name: string; v: number; color: string }
-export const COLORS = { in: "var(--color-c-in)", wait: "var(--color-c-wait)", promise: "var(--color-c-promise)", rest: "#cfc5ba", problem: "#b5483a" };
+export const COLORS = { in: "var(--color-c-in)", wait: "var(--color-c-wait)", promise: "var(--color-c-promise)", rest: "#d3d8d4", problem: "#b34a3a" };
 
 export function Donut({ slices, label, children, active, onPick, money = true }: { money?: boolean; slices: Slice[]; label: string; children: React.ReactNode; active?: string | null; onPick?: (id: string) => void }) {
   const total = slices.reduce((a, s) => a + s.v, 0) || 1;

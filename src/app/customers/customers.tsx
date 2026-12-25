@@ -49,11 +49,11 @@ export function Customers() {
     <div className="sheet @container overflow-hidden">
       <div className="border-b border-line px-2"><Tabs label="Filter customers" value={f} onChange={setF} items={[{ id: "all", label: "All", count: n("all") }, { id: "needs", label: "Needs me", count: n("needs") }, { id: "promised", label: "Promised", count: n("promised") }, { id: "disputed", label: "Disputed", count: n("disputed") }, { id: "broken", label: "Broken promise", count: n("broken") }, { id: "quiet", label: "No reply", count: n("quiet") }]} /></div>
       {rows.length ? <DataTable label="Customers" data={rows} columns={columns} rowId={(c) => c.id} selected={cur} onOpen={(c) => router.push(`/customers/${c.id}`)}
-        mobile={(c) => <Link href={`/customers/${c.id}`} className="block px-4 py-3 -outline-offset-2"><span className="flex justify-between gap-3"><span className="font-semibold">{c.name}</span><span className="font-medium">{inr(c.open)}</span></span><span className="mt-2 flex flex-wrap items-center gap-2"><Chip tint={STATUS_TINT[main(c).status]}>{main(c).statusText}</Chip><span className="text-[14px] text-pencil">{nextStep(c)}</span></span></Link>} />
+        mobile={(c) => <Link href={`/customers/${c.id}`} className="block px-4 py-3 -outline-offset-2"><span className="flex justify-between gap-3"><span className="font-semibold">{c.name}</span><span className="font-medium">{inr(c.open)}</span></span><span className="mt-2 flex flex-wrap items-center gap-2"><Chip tint={STATUS_TINT[main(c).status]}>{main(c).statusText}</Chip><span className="text-[13px] text-pencil">{nextStep(c)}</span></span></Link>} />
         : <Empty title={f === "quiet" ? "Everyone has replied" : "No customers here"}>{f === "quiet" ? "Customers who haven't answered any email will show up here." : undefined}</Empty>}
     </div>
-    {sel.size > 0 && <div role="region" aria-label="Selected customers" className="fixed bottom-6 left-1/2 z-30 flex animate-pop items-center gap-3 rounded-table bg-ink py-2.5 pr-2.5 pl-5 text-white shadow-[0_12px_32px_rgba(20,35,59,.3)] lg:left-[calc(50%+122px)] lg:-translate-x-1/2"><span>{plural(sel.size, "customer")}, {inr(sum(chosen, (c) => c.open))} open</span>
-      <Button size="sm" className="border-0" onClick={() => set({ start: { ids: chosen.flatMap((c) => c.invoiceIds.filter((i) => w.invoice[i].open > 0)), from: plural(sel.size, "customer") } })}>Start follow-ups</Button><button type="button" className="tap h-8 rounded-control px-2.5 text-[14px] text-white hover:bg-surface/10" onClick={() => setSel(new Set())}>Clear</button></div>}
+    {sel.size > 0 && <div role="region" aria-label="Selected customers" className="fixed bottom-6 left-1/2 z-30 flex animate-pop items-center gap-3 rounded-table bg-ink py-2.5 pr-2.5 pl-5 text-white shadow-[0_12px_32px_rgba(11,24,18,.3)] lg:left-[calc(50%+122px)] lg:-translate-x-1/2"><span>{plural(sel.size, "customer")}, {inr(sum(chosen, (c) => c.open))} open</span>
+      <Button size="sm" className="border-0" onClick={() => set({ start: { ids: chosen.flatMap((c) => c.invoiceIds.filter((i) => w.invoice[i].open > 0)), from: plural(sel.size, "customer") } })}>Start follow-ups</Button><button type="button" className="tap h-8 rounded-control px-2.5 text-[13px] text-white hover:bg-surface/10" onClick={() => setSel(new Set())}>Clear</button></div>}
   </>);
 }
 
@@ -65,7 +65,7 @@ function Overview() {
   const why = [
     { id: "promised", name: "Promised", v: by("promised"), color: COLORS.promise }, { id: "disputed", name: "Disputed", v: by("disputed"), color: COLORS.problem },
     { id: "waiting", name: "Payment waiting to match", v: by("waiting"), color: COLORS.wait }, { id: "broken", name: "Broken promise", v: by("broken"), color: COLORS.problem },
-    { id: "rest", name: "No date yet", v: by("unsure", "stopped", "claims", "request", "chasing"), color: "#8b8f98" },
+    { id: "rest", name: "No date yet", v: by("unsure", "stopped", "claims", "request", "chasing"), color: "#8a938e" },
   ].sort((a, b) => b.v - a.v);
   return (
     <div className="mb-4 grid gap-4 lg:grid-cols-2">

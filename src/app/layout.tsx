@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "The agent pencils it in. Meera inks it. A clickable mockup of an accounts receivable agent.",
   robots: { index: false },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f4e3d2", viewportFit: "cover" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

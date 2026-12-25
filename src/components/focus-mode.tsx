@@ -60,7 +60,7 @@ export function FocusMode() {
           </div>
           <div className="flex min-h-0 flex-1 items-center justify-center px-3 pb-3 sm:pb-6">
             {cur ? (
-              <div ref={card} tabIndex={-1} className="flex max-h-full w-full max-w-[640px] flex-col overflow-hidden rounded-glass bg-surface shadow-[0_24px_64px_rgba(20,35,59,.22)] outline-none">
+              <div ref={card} tabIndex={-1} className="flex max-h-full w-full max-w-[640px] flex-col overflow-hidden rounded-glass bg-surface shadow-[0_24px_64px_rgba(11,24,18,.22)] outline-none">
                 <div key={cur.id} data-lenis-prevent className="@container flex-1 overflow-y-auto overscroll-contain pt-5">
                   {cur.kind === "payment" ? <PaymentDetail id={cur.ref} startDraft={cur.ref === "cheque"} /> : <ReplyDetail id={cur.ref} />}
                 </div>
@@ -70,7 +70,7 @@ export function FocusMode() {
                 </div>
               </div>
             ) : (
-              <div ref={card} tabIndex={-1} className="glass rounded-glass px-10 py-12 text-center outline-none"><h2 className="font-serif text-title font-medium">All clear</h2><p className="mt-2 text-[16px]/6">Nothing needs you right now.</p><Button variant="primary" className="mt-6" onClick={close}>Back to Today</Button></div>
+              <div ref={card} tabIndex={-1} className="glass rounded-glass px-10 py-12 text-center outline-none"><h2 className="font-serif text-title font-medium">All clear</h2><p className="mt-2 text-[15px]/6">Nothing needs you right now.</p><Button variant="primary" className="mt-6" onClick={close}>Back to Today</Button></div>
             )}
           </div>
         </D.Content>

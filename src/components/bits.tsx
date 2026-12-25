@@ -72,7 +72,7 @@ export function Marked({ text, words = [] }: { text: string; words?: string[] })
   if (!all.length) return <>{text}</>;
   const re = new RegExp(`(${all.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
   return <>{text.split(re).map((p, i) => all.includes(p)
-    ? <mark key={i} data-on={on === p || undefined} className={cn("rounded-[3px] px-0.5 text-inherit transition-colors duration-150", on === p ? "bg-[#f3c9a9] shadow-[0_0_0_2px_#f3c9a9]" : "bg-needs-bg")}>{p}</mark> : p)}</>;
+    ? <mark key={i} data-on={on === p || undefined} className={cn("rounded-[3px] px-0.5 text-inherit transition-colors duration-150", on === p ? "bg-[#f6dfae] shadow-[0_0_0_2px_#f6dfae]" : "bg-needs-bg")}>{p}</mark> : p)}</>;
 }
 
 /** Pencil to ink: the dashed outline is redrawn as a solid line. */
