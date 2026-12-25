@@ -2,8 +2,8 @@ import { cn } from "@/lib/format";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const styles: Record<Variant, string> = {
-  primary: "bg-ink text-white hover:bg-[#22355a] active:scale-[.985]",
-  secondary: "border border-line bg-white text-ink hover:border-pencil-line hover:bg-page active:scale-[.985]",
+  primary: "bg-ink text-white hover:bg-[#2a3a54] active:scale-[.97]",
+  secondary: "border border-line bg-surface text-ink hover:border-pencil-line hover:bg-soft active:scale-[.97]",
   ghost: "text-muted hover:bg-ink/6 hover:text-ink",
   danger: "text-problem hover:bg-problem-bg",
 };
@@ -14,6 +14,6 @@ export function Button({ variant = "secondary", size = "md", className, ...p }: 
   return <button type="button" className={buttonClass(variant, size, className)} {...p} />;
 }
 export const Kbd = ({ children }: { children: React.ReactNode }) => (
-  <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-line bg-white px-1 font-sans text-small text-muted">{children}</kbd>
+  <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-line bg-surface px-1 font-sans text-small text-muted">{children}</kbd>
 );
-export const inputClass = "tap h-9 w-full rounded-control border border-line bg-white px-3 text-body text-ink placeholder:text-muted hover:border-pencil-line focus:border-promised focus:outline-2 focus:-outline-offset-1 focus:outline-promised";
+export const inputClass = "tap h-9 w-full rounded-control border border-line bg-surface px-3 text-body text-ink placeholder:text-muted hover:border-pencil-line focus:border-promised focus:outline-2 focus:-outline-offset-1 focus:outline-promised";

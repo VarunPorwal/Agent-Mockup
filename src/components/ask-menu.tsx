@@ -24,9 +24,9 @@ export function AskMenu() {
   return (
     <D.Root open onOpenChange={(o) => !o && close()}>
       <D.Portal>
-        <D.Overlay className="fixed inset-0 z-60 animate-fade bg-ink/25" />
+        <D.Overlay className="fixed inset-0 z-60 bg-ink/25" />
         <D.Content aria-describedby={undefined} data-lenis-prevent onEscapeKeyDown={(e) => { if (asked) { e.preventDefault(); setAsked(null); } }}
-          className="glass fixed inset-x-3 top-3 z-60 mx-auto flex max-h-[min(640px,calc(100dvh-24px))] max-w-[640px] animate-pop flex-col overflow-hidden rounded-glass outline-none md:top-[12vh] md:max-h-[74vh]">
+          className="glass fixed inset-x-3 top-3 z-60 mx-auto flex max-h-[min(640px,calc(100dvh-24px))] max-w-[640px] flex-col overflow-hidden rounded-glass outline-none md:top-[12vh] md:max-h-[74vh]">
           <D.Title className="sr-only">Search or ask</D.Title>
           <Command shouldFilter={false} loop className="flex min-h-0 flex-col">
             <div className="flex h-14 shrink-0 items-center gap-2 border-b border-ink/10 px-4">
@@ -44,8 +44,8 @@ export function AskMenu() {
               <div className="min-h-0 animate-fade overflow-y-auto overscroll-contain p-5" aria-live="polite">
                 <p className="text-muted">{a.question}</p>
                 <p className="mt-1 text-section font-semibold" data-testid="answer">{a.sentence}</p>
-                {a.rows.length > 0 && <ul className="mt-4 divide-y divide-line overflow-hidden rounded-table border border-line bg-white">{a.rows.map((r, i) => (
-                  <li key={i}><Link href={r.href} onClick={close} className="tap flex items-center gap-4 px-4 py-2.5 -outline-offset-2 hover:bg-page"><span className="min-w-0 flex-1"><span className="block truncate font-medium">{r.label}</span><span className="block truncate text-[13px] text-muted">{r.sub}</span></span>{r.amount !== undefined && <span className="font-medium">{inr(r.amount)}</span>}</Link></li>))}</ul>}
+                {a.rows.length > 0 && <ul className="mt-4 divide-y divide-line overflow-hidden rounded-table border border-line bg-surface">{a.rows.map((r, i) => (
+                  <li key={i}><Link href={r.href} onClick={close} className="tap flex items-center gap-4 px-4 py-2.5 -outline-offset-2 hover:bg-soft"><span className="min-w-0 flex-1"><span className="block truncate font-medium">{r.label}</span><span className="block truncate text-[13px] text-muted">{r.sub}</span></span>{r.amount !== undefined && <span className="font-medium">{inr(r.amount)}</span>}</Link></li>))}</ul>}
                 {a.note && <p className="mt-3 text-muted">{a.note}</p>}
                 {a.action && <div className="mt-4">{a.action.href ? <Link href={a.action.href} onClick={close} className={buttonClass("primary")}>{a.action.label}</Link>
                   : <Button variant="primary" onClick={() => set(a.action!.do === "focus" ? { ask: false, focus: true, panel: null } : { ask: false, manager: true })}>{a.action.label}</Button>}</div>}

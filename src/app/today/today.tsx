@@ -1,78 +1,131 @@
 "use client";
-import { Focus, Play } from "lucide-react";
+import { ArrowRight, ArrowUp, CheckCheck, CircleAlert, Focus, ListChecks, MessageCircle, Play, TrendingUp, Wallet } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
-import { Money, Reveal } from "@/components/bits";
+import { Chip, Money, Reveal } from "@/components/bits";
+import { MoneyLine } from "@/components/charts";
 import { Collections } from "@/components/collections";
-import { DecisionList, LaterList } from "@/components/decisions";
+import { Curves } from "@/components/curves";
+import { DecisionList } from "@/components/decisions";
 import { openDecision } from "@/components/panel";
 import { Button } from "@/components/ui/button";
 import { Tabs } from "@/components/ui/tabs";
+import { answer } from "@/lib/ask";
 import { cn, inr, plural } from "@/lib/format";
 import { eventTime } from "@/lib/hooks";
 import { useStore, useWorld } from "@/lib/store";
-import { sum } from "@/lib/world";
 
 export function Today() {
   const w = useWorld(); const set = useStore((s) => s.set);
-  const n = w.decisions.length;
-  const fresh = w.payments.filter((p) => p.date === "2026-12-21" && p.state === "matched" && p.by === "agent");
+  const n = w.decisions.length; const t = w.totals;
+  const bank = w.payments.filter((p) => p.state !== "ignored");
+  const alone = bank.filter((p) => p.state === "matched" && p.by === "agent");
+  const asks = w.decisions.map((d) => d.amount); const most = Math.max(1, ...asks);
+  const share = t.expected ? Math.round((t.matched / t.expected) * 100) : 0;
   return (
-    <div className="pt-4 lg:pt-7">
-      <div className="glass @container rounded-glass p-5 md:p-7"><div className="grid gap-x-12 gap-y-6 @4xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="flex flex-col">
-          <Reveal text="Good morning, Meera" className="font-serif text-greeting font-medium max-sm:text-[30px]/9" />
-          <p className="mt-2 max-w-md text-[16px]/6">
-            {n ? <><strong className="font-semibold" data-testid="need-count">{plural(n, "thing needs", "things need")} you.</strong> </> : <strong className="font-semibold">All clear. Nothing needs you right now. </strong>}
-            {fresh.length > 0 && <>While you were away I matched <Money value={sum(fresh, (p) => p.amount)} />.</>}
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {n > 0 && <Button onClick={() => set({ focus: true, panel: null })}><Focus size={16} aria-hidden />Start focus mode</Button>}
-            <Button variant="ghost" onClick={() => set({ tour: 0 })}><Play size={15} aria-hidden />Take the 5-step tour</Button>
-          </div>
+    <div className="pt-6 lg:pt-7">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div>
+          <Reveal text="Good morning, Meera." className="font-serif text-greeting font-normal tracking-[-0.01em] max-sm:text-[32px]/10" />
+          <p className="mt-2 flex items-center gap-3 text-[16px]/6"><span aria-hidden className="h-0.5 w-8 shrink-0 bg-pine max-sm:hidden" />
+            <span>{n ? <><strong className="font-semibold" data-testid="need-count">{plural(n, "thing needs", "things need")} you.</strong> I&apos;ve handled the rest.</> : <strong className="font-semibold">All clear. Nothing needs you right now.</strong>}</span></p>
         </div>
-        <Collections />
-      </div></div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="ghost" onClick={() => set({ tour: 0 })}><Play size={15} aria-hidden />Take the tour</Button>
+          {n > 0 && <Button variant="primary" onClick={() => set({ focus: true, panel: null })}><Focus size={16} aria-hidden />Start focus mode</Button>}
+        </div>
+      </div>
 
-      <div className="mt-5 grid items-start gap-5 wide:grid-cols-[minmax(0,1fr)_376px]">
-        <div className="min-w-0">
-          <section aria-labelledby="needs" className="sheet overflow-hidden">
-            <h2 id="needs" className="border-b border-line px-5 py-3.5 text-section font-semibold">Needs you now{n > 0 && <span className="ml-2 font-normal text-muted">{n}</span>}</h2>
-            <DecisionList />
-          </section>
-          <LaterList />
-        </div>
+      <section aria-label="At a glance" className="mt-6 grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
+        <Tile Icon={TrendingUp} name="Expected in December" foot="Bank plus promises"><div className="flex items-end gap-4"><Figure><span data-testid="expected"><Money value={t.expected} /></span></Figure><MoneyLine w={w} axis={false} className="mb-1 h-10 min-w-0 flex-1 max-sm:hidden" /></div></Tile>
+        <Tile Icon={Wallet} name="Matched so far" foot={<Meter share={share / 100}>{share}% of expected</Meter>} className="bg-[#e3ebe3]"><Figure><Money value={t.matched} /></Figure></Tile>
+        <Tile Icon={CircleAlert} tint="text-[#b8641b]" name="Needs you" foot={`${inr(t.waiting)} waiting to match`}><div className="flex items-end justify-between gap-4"><Figure>{n}</Figure><Bars values={asks.map((a) => a / most)} color="#e3a56c" title="The amount behind each decision" /></div></Tile>
+        <Tile Icon={CheckCheck} name="Matched without you" foot={<Meter share={bank.length ? alone.length / bank.length : 0}>of {plural(bank.length, "bank payment")}</Meter>}><Figure>{alone.length}</Figure></Tile>
+      </section>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] wide:grid-cols-[minmax(0,2fr)_minmax(0,1.02fr)_minmax(0,1fr)]">
+        <Priorities />
+        <Collections />
+        <div className="grid gap-4 lg:col-span-2 lg:grid-cols-2 wide:col-span-1 wide:flex wide:flex-col wide:[&>:last-child]:flex-1"><AskCard /><Promised /></div>
         <Activity />
       </div>
     </div>
   );
 }
 
+function Tile({ Icon, name, foot, tint = "text-pine", className, children }: { Icon: typeof Wallet; name: string; foot: React.ReactNode; tint?: string; className?: string; children: React.ReactNode }) {
+  return <div className={cn("sheet flex min-w-0 flex-col p-4 md:p-5", className)}><h2 className="flex items-center gap-2 leading-5"><Icon size={17} aria-hidden className={cn("shrink-0", tint)} />{name}</h2><div className="mt-auto flex min-h-13 flex-col justify-end pb-1">{children}</div><div className="text-[13px] text-muted">{foot}</div></div>;
+}
+const Meter = ({ share, children }: { share: number; children: React.ReactNode }) => <span className="flex items-center gap-3"><span className="whitespace-nowrap">{children}</span><span aria-hidden className="h-2 flex-1 overflow-hidden rounded-full bg-pine/15 max-sm:hidden"><span className="block h-full origin-left rounded-full bg-pine transition-transform duration-300 ease-out" style={{ transform: `scaleX(${share})` }} /></span></span>;
+const Figure = ({ children }: { children: React.ReactNode }) => <p className="text-[clamp(20px,5.4vw,28px)]/9 font-semibold tracking-[-0.015em]">{children}</p>;
+const Bars = ({ values, color, title }: { values: number[]; color: string; title: string }) => <span role="img" aria-label={title} title={title} className="mb-1 flex h-10 items-end gap-1 max-sm:hidden">{values.map((v, i) => <span key={i} className="grow-y w-2 rounded-t-[3px] transition-[height] duration-450" style={{ height: `${Math.max(8, v * 100)}%`, background: color, animationDelay: `${i * 15}ms` }} />)}</span>;
+
+function Priorities() {
+  const w = useWorld(); const [all, setAll] = useState(false); const n = w.decisions.length;
+  return (
+    <section aria-labelledby="needs" className="sheet flex flex-col overflow-hidden">
+      <div className="flex items-center gap-2 px-5 pt-4 pb-2"><ListChecks size={18} aria-hidden className="text-[#b8641b]" /><h2 id="needs" className="flex-1 text-section font-semibold">Today&apos;s priorities</h2>
+        {n > 5 && <Button size="sm" variant="ghost" className="-mr-2" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show top 5" : `View all ${n}`}</Button>}</div>
+      <DecisionList limit={all ? undefined : 5} />
+      {w.later.length > 0 && <Link href="/replies" className="tap flex items-center gap-1.5 border-t border-line px-5 py-3 text-[13px] text-muted -outline-offset-2 hover:bg-soft hover:text-ink">{w.later.length} more can wait<ArrowRight size={14} aria-hidden /></Link>}
+    </section>
+  );
+}
+
+const FIRST = "Payments due next week";
+function AskCard() {
+  const w = useWorld(); const set = useStore((s) => s.set);
+  const [text, setText] = useState(""); const [asked, setAsked] = useState(FIRST);
+  const a = answer(asked, w);
+  return (
+    <section aria-labelledby="ask" className="sheet flex flex-col p-5">
+      <div className="flex items-center gap-2"><MessageCircle size={17} aria-hidden className="text-pine" /><h2 id="ask" className="flex-1 text-section font-semibold">Ask ProcWing</h2></div>
+      <p className="mt-3 ml-auto w-fit max-w-[85%] rounded-table rounded-br-[4px] bg-[#e3ebe3] px-3 py-2">{asked}</p>
+      <div key={asked} aria-live="polite" className="mt-3 animate-fade"><p>{a ? a.sentence : "I can't answer that in this demo. Try asking about disputes, promises or a customer."}</p>
+        {a && <ul className="mt-2 divide-y divide-line">{a.rows.slice(0, 3).map((r, i) => <li key={i}><Link href={r.href} className="flex items-baseline justify-between gap-3 py-2 hover:underline"><span className="min-w-0 truncate">{r.label.replace(/^INV-\d+, /, "")}</span>{r.amount !== undefined && <span className="font-medium">{inr(r.amount)}</span>}</Link></li>)}</ul>}
+        {a && a.rows.length > 3 && <button type="button" className="mt-1 text-[13px] text-muted hover:text-ink hover:underline" onClick={() => set({ ask: true })}>{a.rows.length - 3} more in Ask</button>}</div>
+      <form className="mt-4 flex items-center gap-2 rounded-full border border-line bg-surface py-1 pr-1 pl-4 focus-within:border-promised" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { setAsked(text.trim()); setText(""); } }}>
+        <input aria-label="Ask a question" placeholder="Ask anything" value={text} onChange={(e) => setText(e.target.value)} className="h-8 min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted" />
+        <button type="submit" aria-label="Ask" className="tap grid size-8 place-items-center rounded-full bg-ink text-white hover:bg-[#2a3a54]"><ArrowUp size={16} /></button></form>
+    </section>
+  );
+}
+
+function Promised() {
+  const w = useWorld(); const set = useStore((s) => s.set);
+  return (
+    <section aria-label="Update for your manager" className="relative flex min-h-40 flex-col justify-between gap-5 overflow-hidden rounded-table bg-side p-5 text-white">
+      <Curves className="absolute inset-0 size-full opacity-25" />
+      <p className="relative max-w-[17rem] font-serif text-[20px]/7">{inr(w.totals.promised)} more is promised before the month ends.</p>
+      <Button className="relative w-fit border-0" onClick={() => set({ manager: true })}>Copy update for manager<ArrowRight size={15} aria-hidden /></Button>
+    </section>
+  );
+}
+
 function Activity() {
-  const w = useWorld(); const events = useStore((s) => s.events); const { set, undo } = useStore();
+  const w = useWorld(); const events = useStore((s) => s.events); const undo = useStore((s) => s.undo);
   const [tab, setTab] = useState<"agent" | "you">("agent");
-  const last = w.payments.filter((p) => p.date === "2026-12-21");
   const times = ["7:02 AM", "7:02 AM", "7:03 AM"];
   const log = [
-    ...last.map((p, i) => ({ t: times[i], text: `Matched ${inr(p.amount)} from ${p.note.who}`, sub: p.note.reason, ref: p.id })),
-    { t: "7:10 AM", text: `Read ${plural(w.replies.filter((r) => r.received === "2026-12-21").length, "new reply", "new replies")}`, sub: "Two I wasn't sure about are in your list", ref: "r18" },
-    { t: "7:14 AM", text: "Sent Patel Packaging a copy of INV-105", sub: "They couldn't find it in their system", ref: "r6" },
-    { t: "7:20 AM", text: "Marked INV-140 as a broken promise", sub: "Nothing from Annapurna Foods by 21 Dec", ref: "r38" },
-  ];
+    { t: "7:20 AM", text: "Marked a promise as broken", sub: "Annapurna Foods, INV-140", ref: "r38", chip: <Chip tint="problem">Broken</Chip> },
+    { t: "7:14 AM", text: "Sent an invoice copy", sub: "Patel Packaging, INV-105", ref: "r6", chip: <Chip tint="promised">Sent</Chip> },
+    { t: "7:10 AM", text: `Read ${plural(w.replies.filter((r) => r.received === "2026-12-21").length, "new reply", "new replies")}`, sub: "Two went to your list", ref: "r18", chip: <Chip tint="plain">Read</Chip> },
+    ...w.payments.filter((p) => p.date === "2026-12-21").map((p, i) => ({ t: times[i], text: `Matched ${inr(p.amount)}`, sub: p.note.who, ref: p.id, chip: <Chip tint="received">Matched</Chip> })).reverse(),
+  ].slice(0, 4);
   const mine = [...events].reverse();
   return (
-    <section aria-label="Activity" className="sheet overflow-hidden">
-      <div className="border-b border-line px-2"><Tabs label="Activity" value={tab} onChange={setTab} items={[{ id: "agent", label: "What I did" }, { id: "you", label: "Your decisions", count: mine.filter((e) => !e.undone).length || undefined }]} /></div>
+    <section aria-label="Activity" className="sheet overflow-hidden lg:col-span-2 wide:col-span-3">
+      <div className="border-b border-line px-2 pt-1"><Tabs label="Activity" value={tab} onChange={setTab} items={[{ id: "agent", label: "What I did" }, { id: "you", label: "Your decisions", count: mine.filter((e) => !e.undone).length || undefined }]} /></div>
       {tab === "agent" ? (
-        <ul className="py-2">{log.map((l) => (
-          <li key={l.text}><button type="button" onClick={() => openDecision(l.ref)} className="tap flex w-full gap-3 px-5 py-2 text-left -outline-offset-2 hover:bg-page"><span className="w-14 shrink-0 text-[13px] text-muted">{l.t}</span><span className="min-w-0"><span className="block">{l.text}</span><span className="block text-[13px] text-pencil">{l.sub}</span></span></button></li>
+        <ul className="divide-y divide-line">{log.map((l) => (
+          <li key={l.ref}><button type="button" onClick={() => openDecision(l.ref)} className="tap grid w-full grid-cols-[62px_minmax(0,1fr)_auto] items-center gap-x-4 px-5 py-2.5 text-left -outline-offset-2 hover:bg-soft sm:grid-cols-[72px_minmax(0,1fr)_minmax(0,1fr)_84px]"><span className="text-muted">{l.t}</span><span className="truncate font-medium">{l.text}</span><span className="truncate text-muted max-sm:order-4 max-sm:col-start-2">{l.sub}</span><span className="justify-self-end">{l.chip}</span></button></li>
         ))}</ul>
       ) : mine.length ? (
-        <ul className="max-h-[420px] overflow-y-auto py-2" data-lenis-prevent>{mine.map((e) => (
-          <li key={e.id} className="flex items-start gap-3 px-5 py-2"><span className="w-14 shrink-0 text-[13px] text-muted">{eventTime(e.id)}</span><span className="min-w-0 flex-1"><span className={cn("block", e.undone && "text-muted line-through")}>{e.label}</span><span className="block text-[13px] text-pencil">{e.undone ? "Undone" : e.detail}</span></span>
-            {!e.undone && <Button size="sm" variant="ghost" className="-mt-1" aria-label={`Undo: ${e.label}`} onClick={() => undo(e.id)}>Undo</Button>}</li>
+        <ul className="max-h-[320px] divide-y divide-line overflow-y-auto" data-lenis-prevent>{mine.map((e) => (
+          <li key={e.id} className="flex items-center gap-4 px-5 py-2.5"><span className="w-16 shrink-0 text-muted">{eventTime(e.id)}</span><span className={cn("min-w-0 flex-1", e.undone && "text-muted line-through")}>{e.label}</span>
+            {e.undone ? <span className="text-[13px] text-muted">Undone</span> : <Button size="sm" variant="ghost" aria-label={`Undo: ${e.label}`} onClick={() => undo(e.id)}>Undo</Button>}</li>
         ))}</ul>
       ) : <p className="px-5 py-10 text-center text-muted">Your decisions will show up here, each with its own Undo.</p>}
-      <div className="border-t border-line px-5 py-4"><p className="mb-2.5 text-muted">Your manager wants to know how much we&apos;ll collect?</p><Button className="w-full" onClick={() => set({ manager: true })}>Copy update for manager</Button></div>
     </section>
   );
 }

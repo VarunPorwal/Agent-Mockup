@@ -55,5 +55,3 @@ npm test
 ```bash
 npm run build && npm run e2e
 ```
-
-Background photo: [Unsplash](https://images.unsplash.com/photo-1500534314209-a25ddb2bd429), cropped and recoloured.

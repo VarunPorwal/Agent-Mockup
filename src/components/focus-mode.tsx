@@ -10,6 +10,7 @@ import { useStore, useWorld } from "@/lib/store";
 import { calm } from "./bits";
 import { PaymentDetail } from "./payment-detail";
 import { ReplyDetail } from "./reply-detail";
+import { Curves } from "./curves";
 import { Button, Kbd } from "./ui/button";
 
 export function FocusMode() {
@@ -49,8 +50,8 @@ export function FocusMode() {
     <D.Root open onOpenChange={(o) => !o && close()}>
       <D.Portal>
         <D.Content aria-describedby={undefined} onOpenAutoFocus={(e) => { e.preventDefault(); card.current?.focus(); }} onInteractOutside={(e) => e.preventDefault()} className="fixed inset-0 z-50 flex animate-fade flex-col outline-none">
-          {/* Same landscape as Today, so clearing decisions clears this view too. */}
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[url(/bg/morning-hills.webp)] bg-cover bg-[50%_30%]"><div className="absolute inset-0 bg-white transition-opacity duration-900" style={{ opacity: Math.min(1, w.decisions.length / 12) * 0.6 }} /></div>
+          {/* Same backdrop as Today, so clearing decisions clears this view too. */}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-page"><Curves className="absolute inset-0 size-full" /><div className="absolute inset-0 bg-page transition-opacity duration-900" style={{ opacity: Math.min(1, w.decisions.length / 12) * 0.6 }} /></div>
           <div className="glass m-3 flex h-14 items-center gap-4 rounded-glass px-4 sm:px-5">
             <D.Title className="font-semibold">Focus mode</D.Title>
             <div className="h-1.5 max-w-xs flex-1 overflow-hidden rounded-full bg-ink/12" role="progressbar" aria-label="Decisions settled" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}><div className="h-full origin-left bg-ink transition-transform duration-450 ease-out" style={{ transform: `scaleX(${total ? Math.max(0, done) / total : 1})` }} /></div>
@@ -59,11 +60,11 @@ export function FocusMode() {
           </div>
           <div className="flex min-h-0 flex-1 items-center justify-center px-3 pb-3 sm:pb-6">
             {cur ? (
-              <div ref={card} tabIndex={-1} className="flex max-h-full w-full max-w-[640px] flex-col overflow-hidden rounded-glass bg-white shadow-[0_24px_64px_rgba(20,35,59,.22)] outline-none">
+              <div ref={card} tabIndex={-1} className="flex max-h-full w-full max-w-[640px] flex-col overflow-hidden rounded-glass bg-surface shadow-[0_24px_64px_rgba(20,35,59,.22)] outline-none">
                 <div key={cur.id} data-lenis-prevent className="@container flex-1 overflow-y-auto overscroll-contain pt-5">
                   {cur.kind === "payment" ? <PaymentDetail id={cur.ref} startDraft={cur.ref === "cheque"} /> : <ReplyDetail id={cur.ref} />}
                 </div>
-                <div className="flex items-center gap-3 border-t border-line bg-page px-6 py-3 text-muted max-sm:justify-between">
+                <div className="flex items-center gap-3 border-t border-line bg-soft px-6 py-3 text-muted max-sm:justify-between">
                   <span className="hidden items-center gap-1.5 sm:flex"><Kbd>C</Kbd> confirm</span><span className="hidden items-center gap-1.5 sm:flex"><Kbd>U</Kbd> undo</span>
                   <Button size="sm" className="sm:ml-auto" onClick={() => go(-1)} disabled={w.decisions.length < 2}>Back</Button><Button size="sm" onClick={() => go(1)} disabled={w.decisions.length < 2}>Skip for now</Button>
                 </div>

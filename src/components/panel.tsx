@@ -18,9 +18,9 @@ export function EvidencePanel() {
   useEffect(() => { body.current?.scrollTo(0, 0); }, [key]);
   if (!panel) return null;
   return (
-    <aside aria-label="Evidence" className="fixed inset-y-0 right-0 z-40 flex w-full animate-panel flex-col bg-white shadow-panel max-md:animate-sheet md:w-[420px]">
+    <aside aria-label="Evidence" className="fixed inset-y-0 right-0 z-40 flex w-full animate-panel flex-col bg-surface shadow-panel max-md:animate-sheet md:w-[420px]">
       <div className="flex h-14 shrink-0 items-center justify-between pr-4 pl-6"><p className="text-muted">{panel.kind === "payment" ? "Payment" : "Reply"}</p>
-        <button type="button" aria-label="Close" onClick={() => set({ panel: null })} className="tap grid size-9 place-items-center rounded-control text-muted hover:bg-page hover:text-ink"><X size={18} /></button></div>
+        <button type="button" aria-label="Close" onClick={() => set({ panel: null })} className="tap grid size-9 place-items-center rounded-control text-muted hover:bg-soft hover:text-ink"><X size={18} /></button></div>
       <div ref={body} data-lenis-prevent className="@container flex-1 overflow-y-auto overscroll-contain">
         <div key={key} className="flex min-h-full animate-fade flex-col [&>footer]:mt-auto">
           {panel.kind === "payment" ? <PaymentDetail id={panel.ref} startDraft={panel.draft} onNext={nextDecision} footerClass="pb-[max(16px,env(safe-area-inset-bottom))]" /> : <ReplyDetail id={panel.ref} onNext={nextDecision} />}

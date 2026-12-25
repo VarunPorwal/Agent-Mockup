@@ -26,7 +26,7 @@ export function Facts({ facts }: { facts: Fact[] }) {
           <span className={cn(linked && "underline decoration-pencil-line/50 decoration-dotted underline-offset-4")}>{f.text}</span></>;
         const cls = "-mx-2 flex w-[calc(100%+16px)] items-start gap-2 rounded-control px-2 py-1 text-left";
         return <li key={f.text}>{linked
-          ? <button type="button" className={cn(cls, "tap", words === src && "bg-[#fdf3ea]")} onMouseEnter={() => set(src)} onMouseLeave={() => set(null)} onFocus={() => set(src)} onBlur={() => set(null)} onClick={() => set(src)}>{body}</button>
+          ? <button type="button" className={cn(cls, "tap", words === src && "bg-needs-bg")} onMouseEnter={() => set(src)} onMouseLeave={() => set(null)} onFocus={() => set(src)} onBlur={() => set(null)} onClick={() => set(src)}>{body}</button>
           : <span className={cls}>{body}</span>}</li>;
       })}
     </ul>
@@ -81,7 +81,7 @@ export function PaymentDetail({ id, startDraft, footerClass, onNext }: { id: str
           <Money value={p.amount} className="text-key font-semibold" />
         </div>
         <section><H>Bank line, {day(p.date)}</H>
-          <p className="rounded-table bg-page px-4 py-3 font-medium break-words"><Marked text={p.narration} /></p>
+          <p className="rounded-table bg-soft px-4 py-3 font-medium break-words"><Marked text={p.narration} /></p>
           {p.ref && <p className="mt-1 text-small text-muted">Reference {p.ref}</p>}
         </section>
 
@@ -99,11 +99,11 @@ export function PaymentDetail({ id, startDraft, footerClass, onNext }: { id: str
         <section><H>{n.facts.every((f) => f.ok) ? "Why this fits" : n.facts.some((f) => f.ok) ? "What fits, and what doesn't" : "What I checked"}</H><Facts facts={n.facts} /></section>
 
         {n.replyIds.length > 0 && <section><H>What they said</H>
-          {n.replyIds.map((r) => { const v = w.reply[r]; return <blockquote key={r} className="mb-2 rounded-table bg-page px-4 py-3"><p>“<Marked text={v.text} />”</p><footer className="mt-1.5 text-small text-muted">{v.customer}, {day(v.received)}</footer></blockquote>; })}
+          {n.replyIds.map((r) => { const v = w.reply[r]; return <blockquote key={r} className="mb-2 rounded-table bg-soft px-4 py-3"><p>“<Marked text={v.text} />”</p><footer className="mt-1.5 text-small text-muted">{v.customer}, {day(v.received)}</footer></blockquote>; })}
         </section>}
 
         {p.state === "waiting" && n.others.length > 0 && mode === "view" && <section><H>It could also be</H>
-          <ul className="-mx-2">{n.others.map((o) => <li key={o.text}><button type="button" onClick={() => (o.customerId ? split(o.customerId) : setMode("choose"))} className="tap w-full rounded-control px-2 py-1.5 text-left text-promised hover:bg-page">{o.text}</button></li>)}</ul></section>}
+          <ul className="-mx-2">{n.others.map((o) => <li key={o.text}><button type="button" onClick={() => (o.customerId ? split(o.customerId) : setMode("choose"))} className="tap w-full rounded-control px-2 py-1.5 text-left text-promised hover:bg-soft">{o.text}</button></li>)}</ul></section>}
 
         {p.state === "waiting" && (mode === "choose" || (n.action.kind === "find" && mode === "view")) && <section><H>Who paid this?</H>
           <CustomerPicker autoFocus={mode === "choose"} onPick={split} first={n.others.flatMap((o) => (o.customerId ? [o.customerId] : []))} /></section>}
@@ -111,7 +111,7 @@ export function PaymentDetail({ id, startDraft, footerClass, onNext }: { id: str
         <HistoryList refId={p.id} />
       </div>
 
-      <footer className={cn("sticky bottom-0 flex flex-wrap gap-2 border-t border-line bg-white px-6 py-4", footerClass)}>
+      <footer className={cn("sticky bottom-0 flex flex-wrap gap-2 border-t border-line bg-surface px-6 py-4", footerClass)}>
         {p.state === "waiting" ? <>
           {n.action.kind === "confirm" && p.customerId && <Button variant="primary" onClick={() => confirmPayment(p, p.customerId!, p.lines)}>{n.action.label}</Button>}
           {n.action.kind === "ask" && mode !== "ask" && <Button variant="primary" onClick={() => setMode("ask")}>{n.action.label}</Button>}

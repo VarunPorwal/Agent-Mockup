@@ -20,7 +20,7 @@ export function DataTable<T extends object>({ data, columns, rowId, selected, on
           {h.column.getCanSort() ? <button type="button" onClick={h.column.getToggleSortingHandler()} className={cn("tap inline-flex items-center gap-1 hover:text-ink", dir && "text-ink")}><table.FlexRender header={h} />{dir === "asc" ? <ArrowUp size={13} aria-hidden /> : dir === "desc" ? <ArrowDown size={13} aria-hidden /> : null}</button> : <table.FlexRender header={h} />}</th>;
       })}</tr></thead>
       <tbody>{rows.map((r) => (
-        <tr key={r.id} data-row={r.id} data-selected={selected === r.id} onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button,input,label")) onOpen(r.original); }} className={cn("tap h-12 cursor-pointer border-b border-line last:border-0", selected === r.id ? "bg-[#f1f5f8]" : "hover:bg-page")}>
+        <tr key={r.id} data-row={r.id} data-selected={selected === r.id} onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button,input,label")) onOpen(r.original); }} className={cn("tap h-12 cursor-pointer border-b border-line last:border-0", selected === r.id ? "bg-soft" : "hover:bg-soft")}>
           {r.getAllCells().map((c) => { const m = c.column.columnDef.meta as ColMeta | undefined; return <td key={c.id} className={cn("truncate px-3 first:pl-5 last:pr-5", m?.right && "text-right", m?.className)}><table.FlexRender cell={c} /></td>; })}
         </tr>))}</tbody>
     </table>

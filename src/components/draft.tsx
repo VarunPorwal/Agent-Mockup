@@ -16,7 +16,7 @@ export function DraftEditor({ seed, customerId, onSend, extra }: { seed: DraftSe
     </div>
   );
   return (
-    <section aria-label="Drafted email" className="overflow-hidden rounded-table border border-line bg-white">
+    <section aria-label="Drafted email" className="overflow-hidden rounded-table border border-line bg-surface">
       <p className="border-b border-line bg-pencil-fill/60 px-4 py-3 text-pencil"><span className="font-medium text-ink">Why I wrote this.</span> {seed.why}</p>
       <div className="space-y-2 px-4 py-3">
         <p className="text-muted">To <span className="text-ink">{c.contact}, {c.name}</span></p>

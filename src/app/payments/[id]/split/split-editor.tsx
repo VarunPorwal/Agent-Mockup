@@ -52,7 +52,7 @@ export function SplitEditor({ id }: { id: string }) {
       <section aria-label="The payment" className="sheet p-6 xl:sticky xl:top-20">
         <div className="mb-3"><CertaintyLabel value={p.note.certainty} /></div>
         <p className="text-muted">Received {day(p.date)}</p><p className="text-key font-semibold">{inr(p.amount)}</p>
-        <p className="mt-3 rounded-table bg-page px-4 py-3 font-medium break-words">{p.narration}</p>{p.ref && <p className="mt-1 text-small text-muted">Reference {p.ref}</p>}
+        <p className="mt-3 rounded-table bg-soft px-4 py-3 font-medium break-words">{p.narration}</p>{p.ref && <p className="mt-1 text-small text-muted">Reference {p.ref}</p>}
         <p className="mt-4 text-pencil">{p.note.view}</p>
         {p.note.replyIds.map((x) => <blockquote key={x} className="mt-4 border-t border-line pt-4">“{w.reply[x].text}”<footer className="mt-1 text-small text-muted">{w.reply[x].customer}, {day(w.reply[x].received)}</footer></blockquote>)}
       </section>
@@ -91,7 +91,7 @@ export function SplitEditor({ id }: { id: string }) {
                 </li>);
             })}
             {!open.length && <li className="px-6 py-6 text-muted">{c.name} has no open invoices. You can keep the money as an advance.</li>}
-            <li className="grid grid-cols-[minmax(0,1fr)_150px] items-center gap-4 bg-page/60 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto_170px] sm:px-6">
+            <li className="grid grid-cols-[minmax(0,1fr)_150px] items-center gap-4 bg-soft/60 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto_170px] sm:px-6">
               <label htmlFor="advance" className="cursor-text"><span className="font-semibold">Advance</span><span className="block text-muted">Kept for a future invoice</span></label>
               <Button size="sm" variant="ghost" className="max-sm:hidden" onClick={() => edit({ advance: s.advance ? 0 : Math.max(0, r.left) })}>{s.advance ? "Clear" : "Keep the rest"}</Button>
               <Amount id="advance" label="Advance amount" value={s.advance} onChange={(n) => edit({ advance: n })} />

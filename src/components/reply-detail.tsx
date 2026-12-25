@@ -45,7 +45,7 @@ function Change({ id, lead }: { id: string; lead: boolean }) {
               <label className="block text-small text-muted">Amount<input inputMode="numeric" className={cn(inputClass, "mt-1 text-right")} value={amount} onChange={(e) => setAmount(parseAmount(e.target.value) ? inr(parseAmount(e.target.value)) : "")} /></label>
             </div>
           ) : <label className="block text-small text-muted">{form === "dispute" ? "What do they dispute?" : "What does it mean?"}<input autoFocus className={cn(inputClass, "mt-1")} value={text} onChange={(e) => setText(e.target.value)} placeholder={form === "dispute" ? "For example, damaged goods" : "In your own words"} /></label>}
-          <div className="mt-3 flex gap-2"><button type="submit" className="tap h-8 rounded-control bg-ink px-3 text-[13px] font-medium text-white hover:bg-[#22355a]">Save as {TYPE_NAME[form].toLowerCase()}</button><Button size="sm" variant="ghost" onClick={() => setForm(null)}>Cancel</Button></div>
+          <div className="mt-3 flex gap-2"><button type="submit" className="tap h-8 rounded-control bg-ink px-3 text-[13px] font-medium text-white hover:bg-[#2a3a54]">Save as {TYPE_NAME[form].toLowerCase()}</button><Button size="sm" variant="ghost" onClick={() => setForm(null)}>Cancel</Button></div>
         </form>
       )}
     </section>
@@ -74,10 +74,10 @@ export function ReplyDetail({ id, onNext }: { id: string; onNext?: () => void })
         {kaveri ? (
           <section>
             <p className="mb-2 font-semibold text-needs">These don&apos;t agree</p>
-            <div className="grid gap-3 @lg:grid-cols-2">{["r3", "r4"].map((x) => <blockquote key={x} className="rounded-table bg-page px-4 py-3"><p>“<Marked text={w.reply[x].text} words={w.reply[x].words} />”</p><footer className="mt-1.5 text-small text-muted">{day(w.reply[x].received)}, read as {TYPE_NAME[w.reply[x].now.type].toLowerCase()}</footer></blockquote>)}</div>
+            <div className="grid gap-3 @lg:grid-cols-2">{["r3", "r4"].map((x) => <blockquote key={x} className="rounded-table bg-soft px-4 py-3"><p>“<Marked text={w.reply[x].text} words={w.reply[x].words} />”</p><footer className="mt-1.5 text-small text-muted">{day(w.reply[x].received)}, read as {TYPE_NAME[w.reply[x].now.type].toLowerCase()}</footer></blockquote>)}</div>
           </section>
         ) : (
-          <blockquote className="rounded-table bg-page px-4 py-3"><p className="text-[16px]/6">“<Marked text={r.text} words={r.words} />”</p><footer className="mt-2 text-small text-muted">{w.customer[r.customerId].contact}, {day(r.received)}</footer></blockquote>
+          <blockquote className="rounded-table bg-soft px-4 py-3"><p className="text-[16px]/6">“<Marked text={r.text} words={r.words} />”</p><footer className="mt-2 text-small text-muted">{w.customer[r.customerId].contact}, {day(r.received)}</footer></blockquote>
         )}
 
         {learning?.ref === id && <LearningCard />}

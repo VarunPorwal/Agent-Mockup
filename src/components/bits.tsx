@@ -38,9 +38,9 @@ export function Reveal({ text, className }: { text: string; className?: string }
 }
 
 const LABEL: Record<Certainty, { text: string; cls: string; Icon: typeof Check }> = {
-  clear: { text: "Clear match", cls: "border border-dashed border-pencil-line bg-white text-pencil", Icon: Check },
+  clear: { text: "Clear match", cls: "border border-dashed border-pencil-line bg-surface text-pencil", Icon: Check },
   likely: { text: "Likely, please check", cls: "bg-needs-bg text-needs border border-transparent", Icon: TriangleAlert },
-  cant: { text: "Can't tell", cls: "border border-dashed border-needs/60 bg-white text-needs", Icon: CircleHelp },
+  cant: { text: "Can't tell", cls: "border border-dashed border-needs/60 bg-surface text-needs", Icon: CircleHelp },
 };
 export function CertaintyLabel({ value, reply }: { value: Certainty; reply?: boolean }) {
   const { text, cls, Icon } = LABEL[value];
@@ -89,9 +89,9 @@ export function InkBox({ inked, children, className }: { inked: boolean; childre
     was.current = inked;
   }, { dependencies: [inked], scope: ref });
   return (
-    <div ref={ref} data-ink={inked} className={cn("relative rounded-table", inked ? "bg-white text-ink" : "pencil-box", inked && "border-[1.5px] border-transparent", className)}>
+    <div ref={ref} data-ink={inked} className={cn("relative rounded-table", inked ? "bg-surface text-ink" : "pencil-box", inked && "border-[1.5px] border-transparent", className)}>
       <svg aria-hidden className={cn("pointer-events-none absolute -inset-[1.5px] size-[calc(100%+3px)]", !inked && "opacity-0")}>
-        <rect x="1" y="1" rx="9" fill="none" stroke="#14233b" strokeWidth="1.75" style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }} />
+        <rect x="1" y="1" rx="9" fill="none" stroke="#1a2536" strokeWidth="1.75" style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }} />
       </svg>
       <div className="ink-body">{children}</div>
     </div>
@@ -105,7 +105,7 @@ export const Empty = ({ title, children }: { title: string; children?: React.Rea
   <div className="px-6 py-14 text-center"><p className="font-medium">{title}</p>{children && <p className="mx-auto mt-1 max-w-sm text-muted">{children}</p>}</div>
 );
 export const PageTitle = ({ title, sub, children }: { title: string; sub?: React.ReactNode; children?: React.ReactNode }) => (
-  <header className="mb-5 flex flex-wrap items-end gap-x-6 gap-y-3 pt-6 md:pt-9">
+  <header className="mb-5 flex flex-wrap items-end gap-x-6 gap-y-3 pt-6 md:pt-7">
     <div className="min-w-0 flex-1 basis-72"><h1 className="font-serif text-title font-medium">{title}</h1>{sub && <p className="mt-1 max-w-[68ch] text-ink/80">{sub}</p>}</div>
     {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
   </header>
