@@ -54,7 +54,7 @@ export function FocusMode() {
           <div aria-hidden className="absolute inset-0 -z-10 bg-page"><Curves className="absolute inset-0 size-full" /><div className="absolute inset-0 bg-page transition-opacity duration-900" style={{ opacity: Math.min(1, w.decisions.length / 12) * 0.6 }} /></div>
           <div className="glass m-3 flex h-14 items-center gap-4 rounded-glass px-4 sm:px-5">
             <D.Title className="font-semibold">Focus mode</D.Title>
-            <div className="h-1.5 max-w-xs flex-1 overflow-hidden rounded-full bg-ink/12" role="progressbar" aria-label="Decisions settled" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}><div className="h-full origin-left bg-side transition-transform duration-450 ease-out" style={{ transform: `scaleX(${total ? Math.max(0, done) / total : 1})` }} /></div>
+            <div className="h-1.5 max-w-xs flex-1 overflow-hidden rounded-full bg-ink/12" role="progressbar" aria-label="Decisions settled" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}><div className="h-full origin-left bg-ink transition-transform duration-450 ease-out" style={{ transform: `scaleX(${total ? Math.max(0, done) / total : 1})` }} /></div>
             <span className="whitespace-nowrap text-muted">{Math.max(0, done)} of {total}<span className="max-sm:hidden"> settled</span></span>
             <button type="button" onClick={close} aria-label="Close focus mode" className="tap ml-auto grid size-9 place-items-center rounded-control text-muted hover:bg-ink/6 hover:text-ink"><X size={18} /></button>
           </div>

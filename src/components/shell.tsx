@@ -109,7 +109,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           ))}
         </ul>
         <svg aria-hidden viewBox="0 0 208 260" className="pointer-events-none absolute inset-x-0 bottom-0 w-full"><path d="M0 60C70 60 90 190 208 150V260H0Z" fill="#fff" opacity=".04" /><path d="M0 60C70 60 90 190 208 150" fill="none" stroke="#d9b878" strokeOpacity=".4" /></svg>
-        <div className="relative mt-auto rounded-table border border-white/12 bg-[#1a3250] p-1.5 [@media(max-height:560px)]:hidden"><AgentControls dark /></div>
+        <div className="relative mt-auto rounded-table border border-white/12 bg-[#1b1d23] p-1.5 [@media(max-height:560px)]:hidden"><AgentControls dark /></div>
       </nav>
 
       <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-surface px-4 lg:static lg:mr-7 lg:ml-[14.75rem] lg:h-auto lg:border-0 lg:bg-transparent lg:px-0 lg:pt-5">
@@ -117,7 +117,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <button type="button" onClick={() => set({ ask: true })} className="tap flex h-10 min-w-0 flex-1 items-center gap-2 rounded-control bg-soft px-3 text-left text-muted hover:text-ink md:max-w-xs lg:border lg:border-[#d9deda] lg:bg-surface lg:shadow-raised">
           <Search size={16} className="shrink-0" aria-hidden /><span className="flex-1 truncate">Search or ask</span><span className="hidden gap-1 md:flex"><Kbd>Ctrl</Kbd><Kbd>K</Kbd></span></button>
         <span className="ml-auto hidden md:block">Tue, 22 Dec 2026</span>
-        <span role="img" aria-label="Signed in as Meera" className="grid size-9 shrink-0 place-items-center rounded-full bg-side font-medium text-white max-lg:hidden">M</span>
+        <span role="img" aria-label="Signed in as Meera" className="grid size-9 shrink-0 place-items-center rounded-full bg-ink font-medium text-white max-lg:hidden">M</span>
         <button type="button" aria-label="More" onClick={() => set({ more: true })} className="tap grid size-10 shrink-0 place-items-center rounded-control hover:bg-ink/6 lg:hidden"><Menu size={20} /></button>
       </header>
 
@@ -129,7 +129,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         {NAV.map(({ href, label, Icon }) => (
           <Link key={href} href={href} aria-current={active(href) ? "page" : undefined} className={cn("relative flex h-15 flex-col items-center justify-center gap-0.5 text-[0.6875rem] leading-4 -outline-offset-2 min-[380px]:text-[0.75rem]", active(href) ? "font-medium text-ink" : "text-muted")}>
             <Icon size={20} strokeWidth={active(href) ? 2.1 : 1.7} aria-hidden />{label}
-            {href === "/today" && n > 0 && <span className="absolute top-1 left-1/2 ml-1.5 min-w-4.5 rounded-full bg-side px-1 text-center text-[0.6875rem] leading-4 font-medium text-white">{n}</span>}
+            {href === "/today" && n > 0 && <span className="absolute top-1 left-1/2 ml-1.5 min-w-4.5 rounded-full bg-ink px-1 text-center text-[0.6875rem] leading-4 font-medium text-white">{n}</span>}
           </Link>
         ))}
       </nav>
@@ -147,7 +147,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </Dialog>
       <Dialog open={s.more} onClose={() => set({ more: false })} title="Agent" description="Bank data up to 21 Dec"><AgentControls /></Dialog>
       <Toaster position="bottom-left" offset={{ bottom: 20, left: 228 }} mobileOffset={{ bottom: 76, left: 16, right: 16 }} visibleToasts={2} duration={7000}
-        toastOptions={{ classNames: { toast: "!rounded-table !border-0 !bg-side !text-white !shadow-[0_12px_32px_rgba(11,24,18,.3)] !gap-4", description: "!text-white/95", actionButton: "!h-8 !rounded-control !bg-surface !px-3 !text-[0.8125rem] !font-medium !text-ink" } }} />
+        toastOptions={{ classNames: { toast: "!rounded-table !border-0 !bg-ink !text-white !shadow-[0_12px_32px_rgba(11,24,18,.3)] !gap-4", description: "!text-white/95", actionButton: "!h-8 !rounded-control !bg-surface !px-3 !text-[0.8125rem] !font-medium !text-ink" } }} />
     </>
   );
 }

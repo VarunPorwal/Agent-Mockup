@@ -68,7 +68,7 @@ export function Replies() {
   return (<>
     <PageTitle title="Replies" sub={`I read all ${plural(w.replies.length, "reply", "replies")}. ${by.needs.length ? `${by.needs.length} need you, and ${w.later.length} more can wait.` : "None of them need you right now."}`} />
     <div role="group" aria-label="Filter replies" className="sheet mb-4 flex divide-x divide-line overflow-x-auto [scrollbar-width:none]">{TILES.map(([id, label, color]) => (
-      <button key={id} type="button" aria-pressed={tab === id} onClick={() => { setTab(id); setPicked(null); }} className={cn("tap min-w-[116px] flex-1 px-4 py-3 text-left -outline-offset-2", tab === id ? "bg-side text-white" : "hover:bg-soft")}>
+      <button key={id} type="button" aria-pressed={tab === id} onClick={() => { setTab(id); setPicked(null); }} className={cn("tap min-w-[116px] flex-1 px-4 py-3 text-left -outline-offset-2", tab === id ? "bg-ink text-white" : "hover:bg-soft")}>
         <span className="block text-[1.25rem]/8 font-semibold">{by[id].length}</span><span className={cn("block text-[0.8125rem] whitespace-nowrap", tab === id ? "text-white" : "text-muted")}>{label}</span>
         <span aria-hidden className={cn("mt-2.5 block h-1.5 rounded-full", tab === id ? "bg-white/20" : "bg-ink/7")}><span className="grow-x block h-full rounded-full" style={{ width: `${(by[id].length / by.all.length) * 100}%`, background: color }} /></span></button>))}</div>
     <div className="sheet overflow-hidden">
