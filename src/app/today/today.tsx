@@ -43,7 +43,7 @@ export function Today() {
         <Tile Icon={CheckCheck} name="Matched without you" foot={<Meter share={bank.length ? alone.length / bank.length : 0}>of {plural(bank.length, "bank payment")}</Meter>}><Figure>{alone.length}</Figure></Tile>
       </section>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] wide:grid-cols-[minmax(0,2fr)_minmax(0,1.02fr)_minmax(0,1fr)]">
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] wide:grid-cols-[minmax(0,2.25fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <Priorities />
         <Collections />
         <div className="grid gap-4 lg:col-span-2 lg:grid-cols-2 wide:col-span-1 wide:flex wide:flex-col wide:[&>:last-child]:flex-1"><AskCard /><Promised /></div>
@@ -54,7 +54,7 @@ export function Today() {
 }
 
 function Tile({ Icon, name, foot, tint = "text-pine", className, children }: { Icon: typeof Wallet; name: string; foot: React.ReactNode; tint?: string; className?: string; children: React.ReactNode }) {
-  return <div className={cn("sheet flex min-w-0 flex-col p-4 md:p-5", className)}><h2 className="flex items-center gap-2 leading-5"><Icon size={17} aria-hidden className={cn("shrink-0", tint)} />{name}</h2><div className="mt-auto flex min-h-13 flex-col justify-end pb-1">{children}</div><div className="text-[13px] text-muted">{foot}</div></div>;
+  return <div className={cn("sheet flex min-w-0 flex-col p-4 md:p-5", className)}><h2 className="flex items-center gap-2 leading-5"><Icon size={17} aria-hidden className={cn("shrink-0", tint)} />{name}</h2><div className="mt-auto flex min-h-13 flex-col justify-end pb-1">{children}</div><div className="text-[14px] text-muted">{foot}</div></div>;
 }
 const Meter = ({ share, children }: { share: number; children: React.ReactNode }) => <span className="flex items-center gap-3"><span className="whitespace-nowrap">{children}</span><span aria-hidden className="h-2 flex-1 overflow-hidden rounded-full bg-pine/15 max-sm:hidden"><span className="block h-full origin-left rounded-full bg-pine transition-transform duration-300 ease-out" style={{ transform: `scaleX(${share})` }} /></span></span>;
 const Figure = ({ children }: { children: React.ReactNode }) => <p className="text-[clamp(20px,5.4vw,28px)]/9 font-semibold tracking-[-0.015em]">{children}</p>;
@@ -67,7 +67,7 @@ function Priorities() {
       <div className="flex items-center gap-2 px-5 pt-4 pb-2"><ListChecks size={18} aria-hidden className="text-[#b8641b]" /><h2 id="needs" className="flex-1 text-section font-semibold">Today&apos;s priorities</h2>
         {n > 5 && <Button size="sm" variant="ghost" className="-mr-2" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show top 5" : `View all ${n}`}</Button>}</div>
       <DecisionList limit={all ? undefined : 5} />
-      {w.later.length > 0 && <Link href="/replies" className="tap flex items-center gap-1.5 border-t border-line px-5 py-3 text-[13px] text-muted -outline-offset-2 hover:bg-soft hover:text-ink">{w.later.length} more can wait<ArrowRight size={14} aria-hidden /></Link>}
+      {w.later.length > 0 && <Link href="/replies" className="tap flex items-center gap-1.5 border-t border-line px-5 py-3 text-[14px] text-muted -outline-offset-2 hover:bg-soft hover:text-ink">{w.later.length} more can wait<ArrowRight size={14} aria-hidden /></Link>}
     </section>
   );
 }
@@ -82,8 +82,8 @@ function AskCard() {
       <div className="flex items-center gap-2"><MessageCircle size={17} aria-hidden className="text-pine" /><h2 id="ask" className="flex-1 text-section font-semibold">Ask ProcWing</h2></div>
       <p className="mt-3 ml-auto w-fit max-w-[85%] rounded-table rounded-br-[4px] bg-[#e3ebe3] px-3 py-2">{asked}</p>
       <div key={asked} aria-live="polite" className="mt-3 animate-fade"><p>{a ? a.sentence : "I can't answer that in this demo. Try asking about disputes, promises or a customer."}</p>
-        {a && <ul className="mt-2 divide-y divide-line">{a.rows.slice(0, 3).map((r, i) => <li key={i}><Link href={r.href} className="flex items-baseline justify-between gap-3 py-2 hover:underline"><span className="min-w-0 truncate">{r.label.replace(/^INV-\d+, /, "")}</span>{r.amount !== undefined && <span className="font-medium">{inr(r.amount)}</span>}</Link></li>)}</ul>}
-        {a && a.rows.length > 3 && <button type="button" className="mt-1 text-[13px] text-muted hover:text-ink hover:underline" onClick={() => set({ ask: true })}>{a.rows.length - 3} more in Ask</button>}</div>
+        {a && <ul className="mt-2 divide-y divide-line">{a.rows.slice(0, 3).map((r, i) => <li key={i}><Link href={r.href} className="flex items-baseline justify-between gap-3 py-2 hover:underline"><span className="min-w-0">{r.label.replace(/^INV-\d+, /, "")}</span>{r.amount !== undefined && <span className="font-medium">{inr(r.amount)}</span>}</Link></li>)}</ul>}
+        {a && a.rows.length > 3 && <button type="button" className="mt-1 text-[14px] text-muted hover:text-ink hover:underline" onClick={() => set({ ask: true })}>{a.rows.length - 3} more in Ask</button>}</div>
       <form className="mt-4 flex items-center gap-2 rounded-full border border-line bg-surface py-1 pr-1 pl-4 focus-within:border-promised" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { setAsked(text.trim()); setText(""); } }}>
         <input aria-label="Ask a question" placeholder="Ask anything" value={text} onChange={(e) => setText(e.target.value)} className="h-8 min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted" />
         <button type="submit" aria-label="Ask" className="tap grid size-8 place-items-center rounded-full bg-ink text-white hover:bg-[#2a3a54]"><ArrowUp size={16} /></button></form>
@@ -123,7 +123,7 @@ function Activity() {
       ) : mine.length ? (
         <ul className="max-h-[320px] divide-y divide-line overflow-y-auto" data-lenis-prevent>{mine.map((e) => (
           <li key={e.id} className="flex items-center gap-4 px-5 py-2.5"><span className="w-16 shrink-0 text-muted">{eventTime(e.id)}</span><span className={cn("min-w-0 flex-1", e.undone && "text-muted line-through")}>{e.label}</span>
-            {e.undone ? <span className="text-[13px] text-muted">Undone</span> : <Button size="sm" variant="ghost" aria-label={`Undo: ${e.label}`} onClick={() => undo(e.id)}>Undo</Button>}</li>
+            {e.undone ? <span className="text-[14px] text-muted">Undone</span> : <Button size="sm" variant="ghost" aria-label={`Undo: ${e.label}`} onClick={() => undo(e.id)}>Undo</Button>}</li>
         ))}</ul>
       ) : <p className="px-5 py-10 text-center text-muted">Your decisions will show up here, each with its own Undo.</p>}
     </section>

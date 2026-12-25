@@ -37,7 +37,7 @@ function Backdrop({ clear, left }: { clear: boolean; left: number }) {
 }
 
 function AgentControls({ dark }: { dark?: boolean }) {
-  const cls = cn("w-full justify-start px-3", dark && "text-white/80 hover:bg-white/8 hover:text-white focus-visible:outline-white");
+  const cls = cn("w-full justify-start px-3", dark && "text-white/95 hover:bg-white/8 hover:text-white focus-visible:outline-white");
   const w = useWorld(); const { dispatch, reset } = useStore();
   return (
     <div className="space-y-1">
@@ -102,7 +102,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <Link href="/today" className="flex items-center gap-2.5 px-3 font-serif text-[22px]/8"><Mark />ProcWing</Link>
         <ul className="mt-8 space-y-1">
           {NAV.map(({ href, label, Icon }) => (
-            <li key={href}><Link href={href} aria-current={active(href) ? "page" : undefined} className={cn("tap flex h-11 items-center gap-3 rounded-control px-3 focus-visible:outline-white", active(href) ? "bg-white/14 font-medium text-white" : "text-white/78 hover:bg-white/7 hover:text-white")}>
+            <li key={href}><Link href={href} aria-current={active(href) ? "page" : undefined} className={cn("tap flex h-11 items-center gap-3 rounded-control px-3 focus-visible:outline-white", active(href) ? "bg-white/14 font-medium text-white" : "text-white/95 hover:bg-white/7 hover:text-white")}>
               <Icon size={18} strokeWidth={1.75} aria-hidden /><span className="flex-1">{label}</span>
               {href === "/today" && <span data-testid="today-count" aria-label={plural(n, "decision")} className={cn("min-w-6 rounded-full px-1.5 text-center text-small leading-5 font-medium", n ? "bg-[#f3c79c] text-ink" : "bg-received-bg text-received")}>{n}</span>}
             </Link></li>
@@ -127,7 +127,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       <nav aria-label="Main" className="glass fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 pb-[env(safe-area-inset-bottom)] lg:hidden">
         {NAV.map(({ href, label, Icon }) => (
-          <Link key={href} href={href} aria-current={active(href) ? "page" : undefined} className={cn("relative flex h-15 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 -outline-offset-2 min-[380px]:text-small", active(href) ? "font-medium text-ink" : "text-muted")}>
+          <Link key={href} href={href} aria-current={active(href) ? "page" : undefined} className={cn("relative flex h-15 flex-col items-center justify-center gap-0.5 text-[11px] leading-4 -outline-offset-2 min-[380px]:text-[12px]", active(href) ? "font-medium text-ink" : "text-muted")}>
             <Icon size={20} strokeWidth={active(href) ? 2.1 : 1.7} aria-hidden />{label}
             {href === "/today" && n > 0 && <span className="absolute top-1 left-1/2 ml-1.5 min-w-4.5 rounded-full bg-ink px-1 text-center text-[11px] leading-4 font-medium text-white">{n}</span>}
           </Link>
@@ -147,11 +147,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </Dialog>
       <Dialog open={s.more} onClose={() => set({ more: false })} title="Agent" description="Bank data up to 21 Dec"><AgentControls /></Dialog>
       <Toaster position="bottom-left" offset={{ bottom: 20, left: 228 }} mobileOffset={{ bottom: 76, left: 16, right: 16 }} visibleToasts={2} duration={7000}
-        toastOptions={{ classNames: { toast: "!rounded-table !border-0 !bg-ink !text-white !shadow-[0_12px_32px_rgba(20,35,59,.3)] !gap-4", description: "!text-white/80", actionButton: "!h-8 !rounded-control !bg-surface !px-3 !text-[13px] !font-medium !text-ink" } }} />
+        toastOptions={{ classNames: { toast: "!rounded-table !border-0 !bg-ink !text-white !shadow-[0_12px_32px_rgba(20,35,59,.3)] !gap-4", description: "!text-white/95", actionButton: "!h-8 !rounded-control !bg-surface !px-3 !text-[14px] !font-medium !text-ink" } }} />
     </>
   );
 }
 /* Three feathers of a wing. */
 const Mark = ({ dark }: { dark?: boolean }) => (
-  <svg width="26" height="22" viewBox="0 0 26 22" fill={dark ? "#1a2536" : "#f6ead9"} aria-hidden><path d="M1 12C8 11 17 8 25 1 22 9 13 13 5 14Z" /><path d="M5 16C11 15 17 13 22 8 19 14 13 17 8 17.500Z" opacity=".8" /><path d="M9 19C13 18.500 16 17 19 14 17 18.500 13 21 11 21Z" opacity=".6" /></svg>
+  <svg width="26" height="22" viewBox="0 0 26 22" fill={dark ? "#14161c" : "#f6ead9"} aria-hidden><path d="M1 12C8 11 17 8 25 1 22 9 13 13 5 14Z" /><path d="M5 16C11 15 17 13 22 8 19 14 13 17 8 17.500Z" opacity=".8" /><path d="M9 19C13 18.500 16 17 19 14 17 18.500 13 21 11 21Z" opacity=".6" /></svg>
 );

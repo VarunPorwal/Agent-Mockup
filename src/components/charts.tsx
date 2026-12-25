@@ -67,7 +67,7 @@ export function Columns({ data, label, height = 120, top, fmt = inr }: { data: C
   const [on, setOn] = useState<string | null>(null);
   const sum = (c: Column) => c.parts.reduce((a, p) => a + p.v, 0); const max = Math.max(1, ...data.map(sum));
   return (
-    <ul aria-label={label} className="flex items-end gap-1.5 sm:gap-2">
+    <ul aria-label={label} className={cn("flex min-w-0 items-end sm:gap-2", data.length > 12 ? "gap-1" : "gap-1.5")}>
       {data.map((c, i) => { const t = sum(c); const live = c.parts.filter((p) => p.v > 0); return (
         <li key={c.id} className="relative min-w-0 flex-1" onPointerEnter={() => setOn(c.id)} onPointerLeave={() => setOn(null)}>
           <span className="sr-only">{c.label}: {live.length ? live.map((p) => `${p.name} ${fmt(p.v)}`).join(", ") : "nothing"}</span>
@@ -75,8 +75,8 @@ export function Columns({ data, label, height = 120, top, fmt = inr }: { data: C
           <span aria-hidden className="mt-1 flex flex-col justify-end border-b border-line" style={{ height }}>
             {t > 0 && <span className="grow-y mx-auto flex w-full max-w-11 flex-col-reverse gap-0.5" style={{ height: `${Math.max(4, (t / max) * 100)}%`, animationDelay: `${i * 10}ms` }}>{live.map((p, k) => <span key={p.id} className={cn("w-full transition-opacity", k === live.length - 1 && "rounded-t-[4px]", on && on !== c.id && "opacity-50")} style={{ flex: `${p.v} 0 0`, background: p.color }} />)}</span>}
           </span>
-          <span aria-hidden className={cn("mt-1.5 block text-center text-small whitespace-nowrap text-muted", data.length > 12 && i % 5 && "max-sm:invisible")}>{c.label}</span>
-          {on === c.id && t > 0 && <span className={cn("pointer-events-none absolute bottom-full z-2 mb-1 rounded-control bg-ink px-2.5 py-1.5 text-small whitespace-nowrap text-white", i < data.length / 2 ? "left-0" : "right-0")}>{c.tip && <span className="block text-white/75">{c.tip}</span>}{live.map((p) => <span key={p.id} className="flex items-center gap-1.5"><span className="size-2 rounded-[2px]" style={{ background: p.color }} /><strong className="font-semibold">{fmt(p.v)}</strong> {p.name}</span>)}</span>}
+          <span aria-hidden className={cn("mt-1.5 flex w-full min-w-0 justify-center text-small whitespace-nowrap text-muted", data.length > 12 && i % 5 && "max-sm:invisible")}>{c.label}</span>
+          {on === c.id && t > 0 && <span className={cn("pointer-events-none absolute bottom-full z-2 mb-1 rounded-control bg-ink px-2.5 py-1.5 text-small whitespace-nowrap text-white", i < data.length / 2 ? "left-0" : "right-0")}>{c.tip && <span className="block text-white/90">{c.tip}</span>}{live.map((p) => <span key={p.id} className="flex items-center gap-1.5"><span className="size-2 rounded-[2px]" style={{ background: p.color }} /><strong className="font-semibold">{fmt(p.v)}</strong> {p.name}</span>)}</span>}
         </li>); })}
     </ul>
   );

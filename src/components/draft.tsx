@@ -23,7 +23,7 @@ export function DraftEditor({ seed, customerId, onSend, extra }: { seed: DraftSe
         {mode === "edit" ? (<>
           <input aria-label="Subject" className={inputClass} value={subject} onChange={(e) => setSubject(e.target.value)} />
           <textarea aria-label="Email text" className={`${inputClass} h-52 resize-y py-2`} value={body} onChange={(e) => setBody(e.target.value)} />
-        </>) : (<><p className="font-medium">{subject}</p><p className="whitespace-pre-line text-ink/90">{body}</p></>)}
+        </>) : (<><p className="font-medium">{subject}</p><p className="whitespace-pre-line text-ink">{body}</p></>)}
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3">
         <Button variant="primary" onClick={() => onSend({ subject, body })}>{seed.label === "Send follow-up" ? "Send follow-up" : "Send"}</Button>

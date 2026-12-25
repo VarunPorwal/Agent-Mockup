@@ -91,7 +91,7 @@ export function InkBox({ inked, children, className }: { inked: boolean; childre
   return (
     <div ref={ref} data-ink={inked} className={cn("relative rounded-table", inked ? "bg-surface text-ink" : "pencil-box", inked && "border-[1.5px] border-transparent", className)}>
       <svg aria-hidden className={cn("pointer-events-none absolute -inset-[1.5px] size-[calc(100%+3px)]", !inked && "opacity-0")}>
-        <rect x="1" y="1" rx="9" fill="none" stroke="#1a2536" strokeWidth="1.75" style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }} />
+        <rect x="1" y="1" rx="9" fill="none" stroke="#14161c" strokeWidth="1.75" style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }} />
       </svg>
       <div className="ink-body">{children}</div>
     </div>
@@ -106,7 +106,7 @@ export const Empty = ({ title, children }: { title: string; children?: React.Rea
 );
 export const PageTitle = ({ title, sub, children }: { title: string; sub?: React.ReactNode; children?: React.ReactNode }) => (
   <header className="mb-5 flex flex-wrap items-end gap-x-6 gap-y-3 pt-6 md:pt-7">
-    <div className="min-w-0 flex-1 basis-72"><h1 className="font-serif text-title font-medium">{title}</h1>{sub && <p className="mt-1 max-w-[68ch] text-ink/80">{sub}</p>}</div>
+    <div className="min-w-0 flex-1 basis-72"><h1 className="font-serif text-title font-medium">{title}</h1>{sub && <p className="mt-1 max-w-[68ch] text-ink">{sub}</p>}</div>
     {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
   </header>
 );

@@ -58,14 +58,14 @@ export function DecisionList({ limit }: { limit?: number }) {
           <li key={d.id} data-row={d.ref} data-selected={on} className={cn("relative flex items-center gap-x-3 flex-1 px-5 py-3 transition-colors duration-150 @max-lg:flex-wrap @max-lg:gap-y-2.5", on ? "bg-soft" : "hover:bg-soft/60")}>
             <button type="button" aria-label={`Open ${d.who}${d.what ? `, ${d.what}` : ""}`} onClick={() => { setPicked(d.ref); openDecision(d.ref); }} className="absolute inset-0 -outline-offset-2" />
             {/* Pencil to ink: a dashed number turns into a solid tick. */}
-            <span aria-hidden className={cn("pointer-events-none grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-medium transition-colors duration-300", leaving ? "bg-pine text-white" : "border border-dashed border-pencil-line text-pencil")}>{leaving ? <Check size={16} strokeWidth={2.5} className="animate-pop" /> : i + 1}</span>
+            <span aria-hidden className={cn("pointer-events-none grid size-8 shrink-0 place-items-center rounded-full text-[14px] font-medium transition-colors duration-300", leaving ? "bg-pine text-white" : "border border-dashed border-pencil-line text-pencil")}>{leaving ? <Check size={16} strokeWidth={2.5} className="animate-pop" /> : i + 1}</span>
             <div className="pointer-events-none min-w-0 flex-1 @max-lg:basis-[calc(100%-44px)]">
               <p className="font-semibold">{d.who}</p>
-              <p className="truncate text-[13px] text-muted">{d.what || `Payment of ${inr(d.amount)}`}</p>
-              {on && <p className="mt-0.5 animate-fade text-[13px] text-pencil">{d.reason}</p>}
+              <p className="truncate text-[14px] text-muted">{d.what || `Payment of ${inr(d.amount)}`}</p>
+              {on && <p className="mt-0.5 animate-fade text-[14px] text-pencil">{d.reason}</p>}
             </div>
             <div className="pointer-events-none @max-lg:order-4 @max-lg:mr-auto @max-lg:ml-11">{leaving ? <Chip tint="received">Done</Chip> : <CertaintyLabel value={d.certainty} reply={d.kind === "reply"} />}</div>
-            <Button size="sm" variant={on ? "primary" : "secondary"} disabled={leaving} onClick={() => runPrimary(d)} className="relative w-[158px] disabled:opacity-0 @max-lg:order-5 @max-lg:ml-11 @max-lg:h-10 @max-lg:w-[calc(100%-44px)]">{d.action}</Button>
+            <Button size="sm" variant={on ? "primary" : "secondary"} disabled={leaving} onClick={() => runPrimary(d)} className="relative w-[172px] disabled:opacity-0 @max-lg:order-5 @max-lg:ml-11 @max-lg:h-10 @max-lg:w-[calc(100%-44px)]">{d.action}</Button>
           </li>
         );
       })}

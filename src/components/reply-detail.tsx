@@ -45,7 +45,7 @@ function Change({ id, lead }: { id: string; lead: boolean }) {
               <label className="block text-small text-muted">Amount<input inputMode="numeric" className={cn(inputClass, "mt-1 text-right")} value={amount} onChange={(e) => setAmount(parseAmount(e.target.value) ? inr(parseAmount(e.target.value)) : "")} /></label>
             </div>
           ) : <label className="block text-small text-muted">{form === "dispute" ? "What do they dispute?" : "What does it mean?"}<input autoFocus className={cn(inputClass, "mt-1")} value={text} onChange={(e) => setText(e.target.value)} placeholder={form === "dispute" ? "For example, damaged goods" : "In your own words"} /></label>}
-          <div className="mt-3 flex gap-2"><button type="submit" className="tap h-8 rounded-control bg-ink px-3 text-[13px] font-medium text-white hover:bg-[#2a3a54]">Save as {TYPE_NAME[form].toLowerCase()}</button><Button size="sm" variant="ghost" onClick={() => setForm(null)}>Cancel</Button></div>
+          <div className="mt-3 flex gap-2"><button type="submit" className="tap h-8 rounded-control bg-ink px-3 text-[14px] font-medium text-white hover:bg-[#2a3a54]">Save as {TYPE_NAME[form].toLowerCase()}</button><Button size="sm" variant="ghost" onClick={() => setForm(null)}>Cancel</Button></div>
         </form>
       )}
     </section>

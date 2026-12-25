@@ -81,7 +81,7 @@ export function SplitEditor({ id }: { id: string }) {
                       <Button size="sm" variant="ghost" className="max-sm:hidden" aria-label={`Remove ${a.kind === "tds" ? "TDS" : "credit note"}`} onClick={() => edit({ adj: s.adj.filter((x) => x.id !== a.id) })}><X size={15} />Remove</Button>
                       <Amount label={`${a.kind === "tds" ? "TDS" : "Credit note"} for ${i.id}`} value={a.amount} bad={!!err} onChange={(n) => edit({ adj: s.adj.map((x) => (x.id === a.id ? { ...x, amount: n } : x)) })} />
                     </div>))}
-                  {cov > 0 && !err && <p className={cn("mt-2 text-[13px]", full ? "text-received" : "text-muted")}>{adj.length > 0 && `${inr(s.alloc[i.id] ?? 0)}${adj.map((a) => ` + ${inr(a.amount)} ${a.kind === "tds" ? "TDS" : "credit note"}`).join("")} = ${inr(cov)}. `}{full ? "Closes this invoice" : `${inr(i.open - cov)} would stay open`}</p>}
+                  {cov > 0 && !err && <p className={cn("mt-2 text-[14px]", full ? "text-received" : "text-muted")}>{adj.length > 0 && `${inr(s.alloc[i.id] ?? 0)}${adj.map((a) => ` + ${inr(a.amount)} ${a.kind === "tds" ? "TDS" : "credit note"}`).join("")} = ${inr(cov)}. `}{full ? "Closes this invoice" : `${inr(i.open - cov)} would stay open`}</p>}
                   {err && <p role="alert" className="mt-2 text-problem">{err}</p>}
                   {(cov > 0) && <div className="mt-2 flex gap-1">
                     {!adj.some((a) => a.kind === "tds") && <Button size="sm" variant="ghost" className="-ml-2.5" onClick={() => addAdj("tds", i.id)}><Plus size={14} aria-hidden />TDS 2%</Button>}
@@ -97,7 +97,7 @@ export function SplitEditor({ id }: { id: string }) {
               <Amount id="advance" label="Advance amount" value={s.advance} onChange={(n) => edit({ advance: n })} />
             </li>
           </ul>
-          {paidOff.length > 0 && <p className="border-t border-line px-6 py-3 text-[13px] text-muted">Already paid: {paidOff.map((i) => i.id).join(", ")}</p>}
+          {paidOff.length > 0 && <p className="border-t border-line px-6 py-3 text-[14px] text-muted">Already paid: {paidOff.map((i) => i.id).join(", ")}</p>}
         </>}
 
         <footer className="space-y-3 border-t border-line px-5 py-5 sm:px-6">
