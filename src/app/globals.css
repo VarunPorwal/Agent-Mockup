@@ -26,12 +26,12 @@
   --color-problem-bg: #f9e7e2;
   --font-sans: var(--font-plex-sans), system-ui, sans-serif;
   --font-serif: var(--font-plex-serif), Georgia, serif;
-  --text-greeting: 36px; --text-greeting--line-height: 44px;
-  --text-title: 28px; --text-title--line-height: 36px;
-  --text-key: 24px; --text-key--line-height: 32px;
-  --text-section: 16px; --text-section--line-height: 24px;
-  --text-body: 14px; --text-body--line-height: 20px;
-  --text-small: 12px; --text-small--line-height: 16px;
+  --text-greeting: 2.25rem; --text-greeting--line-height: 2.75rem;
+  --text-title: 1.75rem; --text-title--line-height: 2.25rem;
+  --text-key: 1.5rem; --text-key--line-height: 2rem;
+  --text-section: 1rem; --text-section--line-height: 1.5rem;
+  --text-body: 0.875rem; --text-body--line-height: 1.25rem;
+  --text-small: 0.78125rem; --text-small--line-height: 1rem;
   --breakpoint-wide: 87.5rem;
   --radius-control: 8px; --radius-table: 14px; --radius-glass: 16px;
   --shadow-glass: 0 8px 32px rgba(15, 18, 26, 0.1);
@@ -54,7 +54,9 @@
 
 @layer base {
   html { background: var(--color-page); color-scheme: light; -webkit-text-size-adjust: 100%; }
-  body { color: var(--color-ink); font: 400 14px/20px var(--font-sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  /* Laptops and up: everything is sized in rem, so this one number sets the density. */
+  @media (min-width: 64rem) { html { font-size: 14.75px; } }
+  body { color: var(--color-ink); font: 400 0.875rem/1.25rem var(--font-sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
   button, [role="button"], summary, label { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-promised); outline-offset: 2px; border-radius: 4px; }
   h1, h2, h3 { text-wrap: balance; }

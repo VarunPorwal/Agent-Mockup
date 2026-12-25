@@ -59,7 +59,7 @@ export function SplitEditor({ id }: { id: string }) {
 
       <section aria-label="The split" className="sheet overflow-hidden">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line px-5 py-5 sm:px-6">
-          <div aria-live="polite"><p className="text-muted">Left to match</p><p data-testid="left" className={cn("text-[32px]/12 font-semibold transition-colors duration-150", r.left === 0 && !Object.keys(r.errors).length ? "text-received" : r.left < 0 ? "text-problem" : "text-ink")}><Money value={r.left} /></p></div>
+          <div aria-live="polite"><p className="text-muted">Left to match</p><p data-testid="left" className={cn("text-[2rem]/12 font-semibold transition-colors duration-150", r.left === 0 && !Object.keys(r.errors).length ? "text-received" : r.left < 0 ? "text-problem" : "text-ink")}><Money value={r.left} /></p></div>
           <div className="text-right"><p className="text-muted">Paid by</p><p className="font-medium">{c?.name ?? "Not chosen yet"}</p><button type="button" onClick={() => setPicking(!picking)} className="text-promised hover:underline">{c ? "Change" : "Choose customer"}</button></div>
         </div>
         {(picking || !c) && <div className="border-b border-line p-5 sm:px-6"><CustomerPicker onPick={pick} autoFocus={picking} /></div>}
@@ -81,7 +81,7 @@ export function SplitEditor({ id }: { id: string }) {
                       <Button size="sm" variant="ghost" className="max-sm:hidden" aria-label={`Remove ${a.kind === "tds" ? "TDS" : "credit note"}`} onClick={() => edit({ adj: s.adj.filter((x) => x.id !== a.id) })}><X size={15} />Remove</Button>
                       <Amount label={`${a.kind === "tds" ? "TDS" : "Credit note"} for ${i.id}`} value={a.amount} bad={!!err} onChange={(n) => edit({ adj: s.adj.map((x) => (x.id === a.id ? { ...x, amount: n } : x)) })} />
                     </div>))}
-                  {cov > 0 && !err && <p className={cn("mt-2 text-[13px]", full ? "text-received" : "text-muted")}>{adj.length > 0 && `${inr(s.alloc[i.id] ?? 0)}${adj.map((a) => ` + ${inr(a.amount)} ${a.kind === "tds" ? "TDS" : "credit note"}`).join("")} = ${inr(cov)}. `}{full ? "Closes this invoice" : `${inr(i.open - cov)} would stay open`}</p>}
+                  {cov > 0 && !err && <p className={cn("mt-2 text-[0.8125rem]", full ? "text-received" : "text-muted")}>{adj.length > 0 && `${inr(s.alloc[i.id] ?? 0)}${adj.map((a) => ` + ${inr(a.amount)} ${a.kind === "tds" ? "TDS" : "credit note"}`).join("")} = ${inr(cov)}. `}{full ? "Closes this invoice" : `${inr(i.open - cov)} would stay open`}</p>}
                   {err && <p role="alert" className="mt-2 text-problem">{err}</p>}
                   {(cov > 0) && <div className="mt-2 flex gap-1">
                     {!adj.some((a) => a.kind === "tds") && <Button size="sm" variant="ghost" className="-ml-2.5" onClick={() => addAdj("tds", i.id)}><Plus size={14} aria-hidden />TDS 2%</Button>}
@@ -97,11 +97,11 @@ export function SplitEditor({ id }: { id: string }) {
               <Amount id="advance" label="Advance amount" value={s.advance} onChange={(n) => edit({ advance: n })} />
             </li>
           </ul>
-          {paidOff.length > 0 && <p className="border-t border-line px-6 py-3 text-[13px] text-muted">Already paid: {paidOff.map((i) => i.id).join(", ")}</p>}
+          {paidOff.length > 0 && <p className="border-t border-line px-6 py-3 text-[0.8125rem] text-muted">Already paid: {paidOff.map((i) => i.id).join(", ")}</p>}
         </>}
 
         <footer className="space-y-3 border-t border-line px-5 py-5 sm:px-6">
-          {r.sentence && !Object.keys(r.errors).length && <p data-testid="result" className="text-[15px]/6">{r.sentence}</p>}
+          {r.sentence && !Object.keys(r.errors).length && <p data-testid="result" className="text-[0.9375rem]/6">{r.sentence}</p>}
           {explain && !r.ok && (
             <div role="alert" className="flex animate-pop flex-wrap items-center gap-3 rounded-table bg-needs-bg px-4 py-3 text-needs"><p className="min-w-56 flex-1">
               {!c ? "Choose the customer who paid first." : Object.keys(r.errors).length ? `${Object.values(r.errors)[0]} Lower that amount, and I can save this.` : r.left > 0 ? `${inr(r.left)} isn't matched to anything yet.` : `You've matched ${inr(-r.left)} more than the payment. Lower one of the amounts.`}</p>

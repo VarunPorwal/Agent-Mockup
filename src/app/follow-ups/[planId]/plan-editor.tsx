@@ -41,27 +41,27 @@ function Editor({ plan }: { plan: Plan }) {
       {dirty && <><Button onClick={() => { setSteps(plan.steps); setName(plan.name); }}>Discard changes</Button><Button variant="primary" onClick={() => (running.length ? setAsk(true) : save(false))}>Save plan</Button></>}</PageTitle>
     <div className="grid items-start gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
       <section aria-label="Steps" className="sheet p-4">
-        <label className="mb-3 block px-1 text-[13px] text-muted">Plan name<input className={cn(inputClass, "mt-1")} value={name} onChange={(e) => setName(e.target.value)} /></label>
+        <label className="mb-3 block px-1 text-[0.8125rem] text-muted">Plan name<input className={cn(inputClass, "mt-1")} value={name} onChange={(e) => setName(e.target.value)} /></label>
         <ol ref={list} className="relative">{steps.map((s, i) => (
           <li key={s.id} className="group relative flex gap-3 pb-1">
             <span aria-hidden className="relative flex w-11 shrink-0 items-start justify-center pt-3">{i < steps.length - 1 && <span className="absolute top-8 -bottom-3 w-px bg-line" />}<span className={cn("relative z-1 min-w-6 rounded-full px-1.5 text-center text-small leading-5 font-medium", s.id === cur?.id ? "bg-ink text-white" : "bg-pencil-fill text-pencil")}>{s.day}</span></span>
             <div className={cn("tap relative flex min-w-0 flex-1 items-start rounded-control px-3 py-2.5", s.id === cur?.id ? "bg-soft" : "hover:bg-soft")}>
-              <button type="button" aria-pressed={s.id === cur?.id} onClick={() => setOn(s.id)} className="min-w-0 flex-1 text-left after:absolute after:inset-0"><span className="block truncate font-semibold">{s.name || "Untitled step"}</span><span className="block text-[13px] text-muted">Day {s.day}, {s.tone.toLowerCase()}</span><span className="block text-[13px] text-pencil">{FREEDOM[s.freedom]}</span></button>
+              <button type="button" aria-pressed={s.id === cur?.id} onClick={() => setOn(s.id)} className="min-w-0 flex-1 text-left after:absolute after:inset-0"><span className="block truncate font-semibold">{s.name || "Untitled step"}</span><span className="block text-[0.8125rem] text-muted">Day {s.day}, {s.tone.toLowerCase()}</span><span className="block text-[0.8125rem] text-pencil">{FREEDOM[s.freedom]}</span></button>
               <span className="relative z-1 flex flex-col"><button type="button" aria-label={`Move ${s.name} up`} disabled={i === 0} onClick={() => move(i, -1)} className="tap grid size-7 place-items-center rounded text-muted hover:bg-ink/8 hover:text-ink disabled:invisible"><ArrowUp size={15} /></button><button type="button" aria-label={`Move ${s.name} down`} disabled={i === steps.length - 1} onClick={() => move(i, 1)} className="tap grid size-7 place-items-center rounded text-muted hover:bg-ink/8 hover:text-ink disabled:invisible"><ArrowDown size={15} /></button></span>
             </div></li>))}</ol>
         <Button variant="ghost" className="mt-2 w-full" onClick={add}><Plus size={16} aria-hidden />Add step</Button>
       </section>
       {cur ? <div className="grid items-start gap-5 wide:grid-cols-2">
         <section aria-label="Edit step" className="sheet space-y-4 p-5 sm:p-6">
-          <div className="grid gap-4 sm:grid-cols-[1fr_110px]"><label className="text-[13px] text-muted">Step name<input className={cn(inputClass, "mt-1")} value={cur.name} onChange={(e) => patch({ name: e.target.value })} /></label>
-            <label className="text-[13px] text-muted">Send on day<input type="number" min={0} max={90} className={cn(inputClass, "mt-1")} value={cur.day} onChange={(e) => patch({ day: Math.max(0, Math.min(90, Number(e.target.value) || 0)) })} /></label></div>
+          <div className="grid gap-4 sm:grid-cols-[1fr_110px]"><label className="text-[0.8125rem] text-muted">Step name<input className={cn(inputClass, "mt-1")} value={cur.name} onChange={(e) => patch({ name: e.target.value })} /></label>
+            <label className="text-[0.8125rem] text-muted">Send on day<input type="number" min={0} max={90} className={cn(inputClass, "mt-1")} value={cur.day} onChange={(e) => patch({ day: Math.max(0, Math.min(90, Number(e.target.value) || 0)) })} /></label></div>
           {clash && <p className="text-needs">{clash.name} isn&apos;t later than the step before it. I&apos;ll sort the steps by day when you save.</p>}
-          <fieldset><legend className="text-[13px] text-muted">Tone</legend><Segment value={cur.tone} options={TONES.map((t) => [t, t])} onChange={(t) => setTone(t as Tone)} />
+          <fieldset><legend className="text-[0.8125rem] text-muted">Tone</legend><Segment value={cur.tone} options={TONES.map((t) => [t, t])} onChange={(t) => setTone(t as Tone)} />
             {custom && toneText[cur.name] && <p className="mt-1.5 text-muted">You&apos;ve changed the text, so I left it alone. <button type="button" className="text-promised underline" onClick={() => patch({ body: toneText[cur.name][cur.tone] })}>Rewrite it in this tone</button></p>}</fieldset>
-          <fieldset><legend className="text-[13px] text-muted">How much freedom I have</legend><Segment value={cur.freedom} options={Object.entries(FREEDOM)} onChange={(f) => patch({ freedom: f as Freedom })} />
+          <fieldset><legend className="text-[0.8125rem] text-muted">How much freedom I have</legend><Segment value={cur.freedom} options={Object.entries(FREEDOM)} onChange={(f) => patch({ freedom: f as Freedom })} />
             {cur.freedom === "auto" && /final/i.test(cur.name) && <p className="mt-1.5 text-needs">A final notice can hurt a relationship. I&apos;d keep this on “Ask me first”.</p>}</fieldset>
-          <label className="block text-[13px] text-muted">Subject<input className={cn(inputClass, "mt-1")} value={cur.subject} onChange={(e) => patch({ subject: e.target.value })} /></label>
-          <label className="block text-[13px] text-muted">Email text<textarea className={cn(inputClass, "mt-1 h-56 resize-y py-2")} value={cur.body} onChange={(e) => patch({ body: e.target.value })} /></label>
+          <label className="block text-[0.8125rem] text-muted">Subject<input className={cn(inputClass, "mt-1")} value={cur.subject} onChange={(e) => patch({ subject: e.target.value })} /></label>
+          <label className="block text-[0.8125rem] text-muted">Email text<textarea className={cn(inputClass, "mt-1 h-56 resize-y py-2")} value={cur.body} onChange={(e) => patch({ body: e.target.value })} /></label>
           <Button variant="danger" className="-ml-3" disabled={steps.length === 1} onClick={() => { moveTo(steps.filter((s) => s.id !== cur.id)); setOn(steps.find((s) => s.id !== cur.id)!.id); }}><Trash2 size={15} aria-hidden />Remove step</Button>
         </section>
         <section aria-label="Preview" className="sheet overflow-hidden">
@@ -76,5 +76,5 @@ function Editor({ plan }: { plan: Plan }) {
   </>);
 }
 const Segment = ({ value, options, onChange }: { value: string; options: [string, string][]; onChange: (v: string) => void }) => (
-  <div className="mt-1 flex rounded-control border border-line p-0.5">{options.map(([v, l]) => <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)} className={cn("tap min-h-8 flex-auto rounded-[4px] px-1.5 text-[13px]/4", value === v ? "bg-ink font-medium text-white" : "text-muted hover:text-ink")}>{l}</button>)}</div>
+  <div className="mt-1 flex rounded-control border border-line p-0.5">{options.map(([v, l]) => <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)} className={cn("tap min-h-8 flex-auto rounded-[4px] px-1.5 text-[0.8125rem]/4", value === v ? "bg-ink font-medium text-white" : "text-muted hover:text-ink")}>{l}</button>)}</div>
 );

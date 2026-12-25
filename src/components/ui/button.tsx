@@ -8,7 +8,7 @@ const styles: Record<Variant, string> = {
   danger: "text-problem hover:bg-problem-bg",
 };
 export const buttonClass = (v: Variant = "secondary", size: "sm" | "md" = "md", extra?: string) =>
-  cn("tap inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-control font-medium", size === "sm" ? "h-8 px-2.5 text-[13px]" : "h-9 px-3.5 text-body", styles[v], extra);
+  cn("tap inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-control font-medium", size === "sm" ? "h-8 px-2.5 text-[0.8125rem]" : "h-9 px-3.5 text-body", styles[v], extra);
 
 export function Button({ variant = "secondary", size = "md", className, ...p }: React.ComponentProps<"button"> & { variant?: Variant; size?: "sm" | "md" }) {
   return <button type="button" className={buttonClass(variant, size, className)} {...p} />;

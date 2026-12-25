@@ -22,7 +22,7 @@ export function LearningCard({ floating }: { floating?: boolean }) {
         {options.map((o) => (
           <button key={o.id} type="button" onClick={() => (o.id === "once" ? set({ learning: null }) : saveRule(o.id))}
             className="tap block w-full px-3 py-2.5 text-left -outline-offset-2 hover:bg-soft">
-            <span className="block font-medium">{o.label}</span><span className="block text-[13px] text-muted">{o.effect}</span>
+            <span className="block font-medium">{o.label}</span><span className="block text-[0.8125rem] text-muted">{o.effect}</span>
           </button>
         ))}
       </div>

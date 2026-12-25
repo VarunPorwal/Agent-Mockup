@@ -61,19 +61,19 @@ export function Replies() {
   const next = () => { const n = w.decisions.find((d) => d.kind === "reply"); if (n) { setTab("needs"); setPicked(n.ref); } else router.push("/today"); };
   const item = (r: ReplyView) => (
     <li key={r.id} data-row={r.id} data-selected={sel === r.id}><button type="button" onClick={() => pick(r.id)} aria-current={sel === r.id ? "true" : undefined} className={cn("tap block w-full px-5 py-3 text-left -outline-offset-2", sel === r.id ? "bg-soft" : "hover:bg-soft")}>
-      <span className="flex items-baseline justify-between gap-3"><span className="truncate font-semibold">{r.customer}</span><span className="shrink-0 text-[13px] text-muted">{day(r.received)}</span></span>
+      <span className="flex items-baseline justify-between gap-3"><span className="truncate font-semibold">{r.customer}</span><span className="shrink-0 text-[0.8125rem] text-muted">{day(r.received)}</span></span>
       <span className="mt-0.5 block truncate">“{r.text}”</span>
-      <span className="mt-1.5 flex items-center gap-2"><Chip tint={TYPE_TINT[r.now.type]}>{TYPE_NAME[r.now.type]}</Chip><span className="truncate text-[13px] text-pencil">{r.invoiceIds.join(", ")}: {r.status}</span></span></button></li>
+      <span className="mt-1.5 flex items-center gap-2"><Chip tint={TYPE_TINT[r.now.type]}>{TYPE_NAME[r.now.type]}</Chip><span className="truncate text-[0.8125rem] text-pencil">{r.invoiceIds.join(", ")}: {r.status}</span></span></button></li>
   );
   return (<>
     <PageTitle title="Replies" sub={`I read all ${plural(w.replies.length, "reply", "replies")}. ${by.needs.length ? `${by.needs.length} need you, and ${w.later.length} more can wait.` : "None of them need you right now."}`} />
     <div role="group" aria-label="Filter replies" className="sheet mb-4 flex divide-x divide-line overflow-x-auto [scrollbar-width:none]">{TILES.map(([id, label, color]) => (
       <button key={id} type="button" aria-pressed={tab === id} onClick={() => { setTab(id); setPicked(null); }} className={cn("tap min-w-[116px] flex-1 px-4 py-3 text-left -outline-offset-2", tab === id ? "bg-ink text-white" : "hover:bg-soft")}>
-        <span className="block text-[20px]/8 font-semibold">{by[id].length}</span><span className={cn("block text-[13px] whitespace-nowrap", tab === id ? "text-white" : "text-muted")}>{label}</span>
+        <span className="block text-[1.25rem]/8 font-semibold">{by[id].length}</span><span className={cn("block text-[0.8125rem] whitespace-nowrap", tab === id ? "text-white" : "text-muted")}>{label}</span>
         <span aria-hidden className={cn("mt-2.5 block h-1.5 rounded-full", tab === id ? "bg-white/20" : "bg-ink/7")}><span className="grow-x block h-full rounded-full" style={{ width: `${(by[id].length / by.all.length) * 100}%`, background: color }} /></span></button>))}</div>
     <div className="sheet overflow-hidden">
       {tab === "promises" && <PromiseStrip onPick={pick} />}
-      {tab === "disputes" && w.totals.disputes.length > 0 && <section aria-label="Disputes by amount" className="grid gap-x-10 gap-y-3 border-b border-line p-5 lg:grid-cols-[240px_minmax(0,1fr)]"><p><strong className="block text-[22px]/9 font-semibold">{inr(w.totals.disputed)}</strong> is disputed across {plural(w.totals.disputes.length, "invoice")}. Chasing is paused on {w.totals.disputes.length === 1 ? "it" : "all of them"}.</p>
+      {tab === "disputes" && w.totals.disputes.length > 0 && <section aria-label="Disputes by amount" className="grid gap-x-10 gap-y-3 border-b border-line p-5 lg:grid-cols-[240px_minmax(0,1fr)]"><p><strong className="block text-[1.375rem]/9 font-semibold">{inr(w.totals.disputed)}</strong> is disputed across {plural(w.totals.disputes.length, "invoice")}. Chasing is paused on {w.totals.disputes.length === 1 ? "it" : "all of them"}.</p>
         <BarRows label="Disputed amounts" onPick={(id) => pick(w.invoice[id].dispute!.replyId)} rows={[...w.totals.disputes].sort((a, b) => b.open - a.open).map((i) => ({ id: i.id, name: i.dispute!.reason, v: i.open, color: COLORS.problem }))} /></section>}
       <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(300px,2fr)_3fr]">
         <div className="lg:max-h-[720px] lg:min-h-[480px] lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-line" data-lenis-prevent-wheel>

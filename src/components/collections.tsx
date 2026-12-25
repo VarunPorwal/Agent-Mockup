@@ -26,10 +26,10 @@ export function Collections() {
   return (
     <section aria-labelledby="progress" className="sheet p-5">
       <div className="flex items-center gap-2"><ChartPie size={18} aria-hidden className="text-pine" /><h2 id="progress" className="flex-1 text-section font-semibold">December progress</h2></div>
-      <div className="mt-4"><Donut slices={parts} active={open} onPick={pick} label={`Of ${inr(expected)}: ${parts.map((p) => `${p.name} ${inr(p.v)}`).join(", ")}`}><span className="text-[26px]/8 font-semibold">{expected ? Math.round((t.matched / expected) * 100) : 0}%</span><span className="text-[13px] text-muted">matched</span></Donut></div>
+      <div className="mt-4"><Donut slices={parts} active={open} onPick={pick} label={`Of ${inr(expected)}: ${parts.map((p) => `${p.name} ${inr(p.v)}`).join(", ")}`}><span className="text-[1.625rem]/8 font-semibold">{expected ? Math.round((t.matched / expected) * 100) : 0}%</span><span className="text-[0.8125rem] text-muted">matched</span></Donut></div>
       <div className="mt-4">{parts.map((p) => (
         <button key={p.id} type="button" aria-expanded={open === p.id} onClick={() => pick(p.id)} className="tap -mx-2 flex w-[calc(100%+16px)] items-center gap-1.5 rounded-control px-2 py-1.5 hover:bg-soft"><Dot color={p.color} /><span className="whitespace-nowrap">{p.name}</span><ChevronDown size={14} aria-hidden className={cn("text-muted transition-transform duration-150", open === p.id && "rotate-180")} /><Money value={p.v} className="ml-auto font-medium" /></button>))}</div>
-      {off > 0 && <p className="mt-1 text-[13px] text-muted">{inr(expected)} without the promises you unticked.</p>}
+      {off > 0 && <p className="mt-1 text-[0.8125rem] text-muted">{inr(expected)} without the promises you unticked.</p>}
       {open && (
         <div className="mt-2 animate-pop rounded-table border border-line bg-surface">
           <ul className="max-h-60 divide-y divide-line overflow-y-auto overscroll-contain" data-lenis-prevent>

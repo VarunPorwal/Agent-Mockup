@@ -33,7 +33,7 @@ export function CustomerPage({ id }: { id: string }) {
       {c.open > 0 && <Button variant="primary" onClick={() => set({ start: { ids: c.list.filter((i) => i.open > 0).map((i) => i.id), from: c.name } })}>Start follow-ups</Button>}
     </PageTitle>
     <section aria-label="Position" className="sheet mb-4 grid items-center gap-x-12 gap-y-6 p-5 sm:p-6 lg:grid-cols-[200px_minmax(0,1fr)]">
-      <div><p className="text-muted">Open</p><p className="text-[26px]/8 font-semibold" data-fact="Open"><Money value={c.open} /></p><p className="text-[13px] text-muted">of {inr(c.invoiced)} invoiced</p>
+      <div><p className="text-muted">Open</p><p className="text-[1.625rem]/8 font-semibold" data-fact="Open"><Money value={c.open} /></p><p className="text-[0.8125rem] text-muted">of {inr(c.invoiced)} invoiced</p>
         {c.advance > 0 && <p className="mt-2 text-muted">Advance held <span className="font-medium text-ink" data-fact="Advance held"><Money value={c.advance} /></span></p>}</div>
       <SplitBar label="Where the invoiced money stands" slices={slices} />
     </section>
@@ -45,9 +45,9 @@ export function CustomerPage({ id }: { id: string }) {
       <ul className="divide-y divide-line">{c.list.map((i) => (
         <li key={i.id} id={i.id} className="scroll-mt-24 px-5 py-3 target:bg-needs-bg sm:px-6"><div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1.5 @3xl:grid-cols-[90px_minmax(0,1fr)_170px_120px_112px]">
           <span className="font-semibold">{i.id}</span>
-          <span className="min-w-0 text-muted @max-3xl:order-3 @max-3xl:col-span-2">Due {day(i.dueDate)}{i.open > 0 && `, ${i.days} days late`}<span className="block truncate text-[13px] text-pencil">{i.chase.why === i.statusText ? "Follow-ups paused" : i.chase.why}{i.tds > 0 && `, with ${inr(i.tds)} TDS`}{i.credit > 0 && `, with a ${inr(i.credit)} credit note`}</span></span>
+          <span className="min-w-0 text-muted @max-3xl:order-3 @max-3xl:col-span-2">Due {day(i.dueDate)}{i.open > 0 && `, ${i.days} days late`}<span className="block truncate text-[0.8125rem] text-pencil">{i.chase.why === i.statusText ? "Follow-ups paused" : i.chase.why}{i.tds > 0 && `, with ${inr(i.tds)} TDS`}{i.credit > 0 && `, with a ${inr(i.credit)} credit note`}</span></span>
           <span className="@max-3xl:order-4"><Chip tint={STATUS_TINT[i.status]}>{i.statusText}</Chip></span>
-          <span className="text-right">{i.waiting > 0 ? <InkBox inked={false} className="inline-block rounded-control px-2 py-0.5 font-medium">{inr(i.open)}</InkBox> : <span className="font-medium">{inr(i.open)}</span>}<span className="block text-[13px] text-muted">of {inr(i.amount)}</span></span>
+          <span className="text-right">{i.waiting > 0 ? <InkBox inked={false} className="inline-block rounded-control px-2 py-0.5 font-medium">{inr(i.open)}</InkBox> : <span className="font-medium">{inr(i.open)}</span>}<span className="block text-[0.8125rem] text-muted">of {inr(i.amount)}</span></span>
           <span className="text-right @max-3xl:order-5">{i.open > 0 && <Button size="sm" variant="ghost" aria-label={`Follow up on ${i.id}`} onClick={() => set({ start: { ids: [i.id], from: i.id } })}>Follow up</Button>}</span></div></li>))}</ul>
     </section>
     <section aria-label="Timeline" className="sheet px-5 py-4 sm:px-6"><h2 className="mb-3 text-section font-semibold">Timeline</h2>
@@ -59,7 +59,7 @@ function Item({ at, Icon, title, body, full, ref: target, chip, last }: { at: st
   return (
     <li className="relative flex gap-4 pb-5">{!last && <span aria-hidden className="absolute top-8 bottom-0 left-[15px] w-px bg-line" />}
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-soft text-muted"><Icon size={16} aria-hidden /></span>
-      <div className="min-w-0 flex-1 pt-1.5"><div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span className="text-[13px] text-muted">{at}</span>{chip}</div>
+      <div className="min-w-0 flex-1 pt-1.5"><div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span className="text-[0.8125rem] text-muted">{at}</span>{chip}</div>
         <p className="mt-0.5 max-w-[76ch] break-words">{title}</p>{body && <p className="max-w-[76ch] text-pencil">{body}</p>}
         {full && <><button type="button" aria-expanded={open} className="text-promised hover:underline" onClick={() => setOpen(!open)}>{open ? "Hide email" : "Show email"}</button>{open && <p className="mt-2 max-w-[70ch] animate-pop rounded-table bg-soft px-4 py-3 whitespace-pre-line">{full}</p>}</>}
         {target && <button type="button" className="text-promised hover:underline" onClick={() => openDecision(target)}>Open</button>}</div></li>);

@@ -26,8 +26,8 @@ export function Today() {
     <div className="pt-6 lg:pt-7">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
-          <Reveal text="Good morning, Meera." className="font-serif text-greeting font-normal tracking-[-0.01em] max-sm:text-[28px]/9" />
-          <p className="mt-2 flex items-center gap-3 text-[15px]/6"><span aria-hidden className="h-0.5 w-8 shrink-0 bg-pine max-sm:hidden" />
+          <Reveal text="Good morning, Meera." className="font-serif text-greeting font-normal tracking-[-0.01em] max-sm:text-[1.75rem]/9" />
+          <p className="mt-2 flex items-center gap-3 text-[0.9375rem]/6"><span aria-hidden className="h-0.5 w-8 shrink-0 bg-pine max-sm:hidden" />
             <span>{n ? <><strong className="font-semibold" data-testid="need-count">{plural(n, "thing needs", "things need")} you.</strong> I&apos;ve handled the rest.</> : <strong className="font-semibold">All clear. Nothing needs you right now.</strong>}</span></p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -54,10 +54,10 @@ export function Today() {
 }
 
 function Tile({ Icon, name, foot, tint = "text-pine", className, children }: { Icon: typeof Wallet; name: string; foot: React.ReactNode; tint?: string; className?: string; children: React.ReactNode }) {
-  return <div className={cn("sheet flex min-w-0 flex-col p-4 md:p-5", className)}><h2 className="flex items-center gap-2 leading-5"><Icon size={17} aria-hidden className={cn("shrink-0", tint)} />{name}</h2><div className="mt-auto flex min-h-13 flex-col justify-end pb-1">{children}</div><div className="text-[13px] text-muted">{foot}</div></div>;
+  return <div className={cn("sheet flex min-w-0 flex-col p-4 md:p-5", className)}><h2 className="flex items-center gap-2 leading-5"><Icon size={17} aria-hidden className={cn("shrink-0", tint)} />{name}</h2><div className="mt-auto flex min-h-13 flex-col justify-end pb-1">{children}</div><div className="text-[0.8125rem] text-muted">{foot}</div></div>;
 }
 const Meter = ({ share, children }: { share: number; children: React.ReactNode }) => <span className="flex items-center gap-3"><span className="whitespace-nowrap">{children}</span><span aria-hidden className="h-2 flex-1 overflow-hidden rounded-full bg-pine/15 max-sm:hidden"><span className="block h-full origin-left rounded-full bg-pine transition-transform duration-300 ease-out" style={{ transform: `scaleX(${share})` }} /></span></span>;
-const Figure = ({ children }: { children: React.ReactNode }) => <p className="text-[clamp(20px,5.4vw,28px)]/9 font-semibold tracking-[-0.015em]">{children}</p>;
+const Figure = ({ children }: { children: React.ReactNode }) => <p className="text-[clamp(1.25rem,5.4vw,1.625rem)]/8 font-semibold tracking-[-0.015em]">{children}</p>;
 const Bars = ({ values, color, title }: { values: number[]; color: string; title: string }) => <span role="img" aria-label={title} title={title} className="mb-1 flex h-10 items-end gap-1 max-sm:hidden">{values.map((v, i) => <span key={i} className="grow-y w-2 rounded-t-[3px] transition-[height] duration-450" style={{ height: `${Math.max(8, v * 100)}%`, background: color, animationDelay: `${i * 15}ms` }} />)}</span>;
 
 function Priorities() {
@@ -67,7 +67,7 @@ function Priorities() {
       <div className="flex items-center gap-2 px-5 pt-4 pb-2"><ListChecks size={18} aria-hidden className="text-[#a8660f]" /><h2 id="needs" className="flex-1 text-section font-semibold">Today&apos;s priorities</h2>
         {n > 5 && <Button size="sm" variant="ghost" className="-mr-2" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show top 5" : `View all ${n}`}</Button>}</div>
       <DecisionList limit={all ? undefined : 5} />
-      {w.later.length > 0 && <Link href="/replies" className="tap flex items-center gap-1.5 border-t border-line px-5 py-3 text-[13px] text-muted -outline-offset-2 hover:bg-soft hover:text-ink">{w.later.length} more can wait<ArrowRight size={14} aria-hidden /></Link>}
+      {w.later.length > 0 && <Link href="/replies" className="tap flex items-center gap-1.5 border-t border-line px-5 py-3 text-[0.8125rem] text-muted -outline-offset-2 hover:bg-soft hover:text-ink">{w.later.length} more can wait<ArrowRight size={14} aria-hidden /></Link>}
     </section>
   );
 }
@@ -83,7 +83,7 @@ function AskCard() {
       <p className="mt-3 ml-auto w-fit max-w-[85%] rounded-table rounded-br-[4px] bg-[#e8f3ec] px-3 py-2">{asked}</p>
       <div key={asked} aria-live="polite" className="mt-3 animate-fade"><p>{a ? a.sentence : "I can't answer that in this demo. Try asking about disputes, promises or a customer."}</p>
         {a && <ul className="mt-2 divide-y divide-line">{a.rows.slice(0, 3).map((r, i) => <li key={i}><Link href={r.href} className="flex items-baseline justify-between gap-3 py-2 hover:underline"><span className="min-w-0">{r.label.replace(/^INV-\d+, /, "")}</span>{r.amount !== undefined && <span className="font-medium">{inr(r.amount)}</span>}</Link></li>)}</ul>}
-        {a && a.rows.length > 3 && <button type="button" className="mt-1 text-[13px] text-muted hover:text-ink hover:underline" onClick={() => set({ ask: true })}>{a.rows.length - 3} more in Ask</button>}</div>
+        {a && a.rows.length > 3 && <button type="button" className="mt-1 text-[0.8125rem] text-muted hover:text-ink hover:underline" onClick={() => set({ ask: true })}>{a.rows.length - 3} more in Ask</button>}</div>
       <form className="mt-4 flex items-center gap-2 rounded-full border border-line bg-surface py-1 pr-1 pl-4 focus-within:border-promised" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { setAsked(text.trim()); setText(""); } }}>
         <input aria-label="Ask a question" placeholder="Ask anything" value={text} onChange={(e) => setText(e.target.value)} className="h-8 min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted" />
         <button type="submit" aria-label="Ask" className="tap grid size-8 place-items-center rounded-full bg-ink text-white hover:bg-[#2f333d]"><ArrowUp size={16} /></button></form>
@@ -96,7 +96,7 @@ function Promised() {
   return (
     <section aria-label="Update for your manager" className="relative flex min-h-40 flex-col justify-between gap-5 overflow-hidden rounded-table night p-5 text-white">
       <Curves className="absolute inset-0 size-full opacity-25" />
-      <p className="relative max-w-[17rem] font-serif text-[18px]/7">{inr(w.totals.promised)} more is promised before the month ends.</p>
+      <p className="relative max-w-[17rem] font-serif text-[1.125rem]/7">{inr(w.totals.promised)} more is promised before the month ends.</p>
       <Button className="relative w-fit border-0" onClick={() => set({ manager: true })}>Copy update for manager<ArrowRight size={15} aria-hidden /></Button>
     </section>
   );
@@ -123,7 +123,7 @@ function Activity() {
       ) : mine.length ? (
         <ul className="max-h-[320px] divide-y divide-line overflow-y-auto" data-lenis-prevent>{mine.map((e) => (
           <li key={e.id} className="flex items-center gap-4 px-5 py-2.5"><span className="w-16 shrink-0 text-muted">{eventTime(e.id)}</span><span className={cn("min-w-0 flex-1", e.undone && "text-muted line-through")}>{e.label}</span>
-            {e.undone ? <span className="text-[13px] text-muted">Undone</span> : <Button size="sm" variant="ghost" aria-label={`Undo: ${e.label}`} onClick={() => undo(e.id)}>Undo</Button>}</li>
+            {e.undone ? <span className="text-[0.8125rem] text-muted">Undone</span> : <Button size="sm" variant="ghost" aria-label={`Undo: ${e.label}`} onClick={() => undo(e.id)}>Undo</Button>}</li>
         ))}</ul>
       ) : <p className="px-5 py-10 text-center text-muted">Your decisions will show up here, each with its own Undo.</p>}
     </section>

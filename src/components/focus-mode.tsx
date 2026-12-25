@@ -70,7 +70,7 @@ export function FocusMode() {
                 </div>
               </div>
             ) : (
-              <div ref={card} tabIndex={-1} className="glass rounded-glass px-10 py-12 text-center outline-none"><h2 className="font-serif text-title font-medium">All clear</h2><p className="mt-2 text-[15px]/6">Nothing needs you right now.</p><Button variant="primary" className="mt-6" onClick={close}>Back to Today</Button></div>
+              <div ref={card} tabIndex={-1} className="glass rounded-glass px-10 py-12 text-center outline-none"><h2 className="font-serif text-title font-medium">All clear</h2><p className="mt-2 text-[0.9375rem]/6">Nothing needs you right now.</p><Button variant="primary" className="mt-6" onClick={close}>Back to Today</Button></div>
             )}
           </div>
         </D.Content>

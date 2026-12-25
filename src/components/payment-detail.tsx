@@ -44,7 +44,7 @@ export function LineList({ lines, customerId, total }: { lines: Line[]; customer
           <span className="font-medium">{l.kind === "tds" || l.kind === "credit" ? "+ " : ""}{inr(l.amount)}</span>
         </div>
       ))}
-      <div className="mt-2 flex justify-between border-t border-current/20 pt-2 text-[13px]"><span>{customerId ? w.customer[customerId].name : "In the bank"}</span><span>{inr(total)} received</span></div>
+      <div className="mt-2 flex justify-between border-t border-current/20 pt-2 text-[0.8125rem]"><span>{customerId ? w.customer[customerId].name : "In the bank"}</span><span>{inr(total)} received</span></div>
     </div>
   );
 }

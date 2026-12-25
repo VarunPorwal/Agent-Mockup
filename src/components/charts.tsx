@@ -13,7 +13,7 @@ export function Donut({ slices, label, children, active, onPick, money = true }:
   const live = slices.filter((s) => s.v > 0); const gap = live.length > 1 ? 1.1 : 0;
   const starts = live.map((_, i) => live.slice(0, i).reduce((a, s) => a + (s.v / total) * 100, 0));
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[172px]">
+    <div className="relative mx-auto aspect-square w-full max-w-[10.75rem]">
       <svg viewBox="0 0 120 120" role="img" aria-label={label} className="size-full -rotate-90">
         {live.map((s, i) => (
           <circle key={s.id} cx="60" cy="60" r="50" fill="none" pathLength={100} stroke={s.color} strokeWidth={active === s.id ? 14 : 11}
