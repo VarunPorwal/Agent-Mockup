@@ -24,7 +24,7 @@ export function Collections() {
     : open === "waiting" ? waitingInvoices(w).map((p) => ({ id: p.id, a: p.note.who, b: p.customerId ? [...new Set(p.lines.flatMap((l) => (l.kind === "advance" ? [] : [l.invoiceId])))].join(", ") : "No known customer yet", v: p.amount }))
     : t.promisedInvoices.map((i) => ({ id: i.id, a: i.customer, b: `${i.id}, ${day(i.promise!.date!)}`, v: i.promise!.amount }));
   return (
-    <section aria-labelledby="progress" className="sheet p-5">
+    <section aria-labelledby="progress" className="sheet arrive p-5 [--i:4]">
       <div className="flex items-center gap-2"><ChartPie size={18} aria-hidden className="text-pine" /><h2 id="progress" className="flex-1 text-section font-semibold">December progress</h2></div>
       <div className="mt-4"><Donut slices={parts} active={open} onPick={pick} label={`Of ${inr(expected)}: ${parts.map((p) => `${p.name} ${inr(p.v)}`).join(", ")}`}><span className="text-[1.625rem]/8 font-semibold">{expected ? Math.round((t.matched / expected) * 100) : 0}%</span><span className="text-[0.8125rem] text-muted">matched</span></Donut></div>
       <div className="mt-4">{parts.map((p) => (

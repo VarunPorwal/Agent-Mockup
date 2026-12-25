@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { CertaintyLabel, Chip, Empty, Money, PageTitle } from "@/components/bits";
 import { Columns as Chart, COLORS, Dot, lakh } from "@/components/charts";
 import { columnsFor, DataTable, type Columns } from "@/components/data-table";
@@ -28,7 +29,7 @@ const columns: Columns<PaymentView> = h.columns([
 type Tab = "needs" | "matched" | "parked" | "ignored" | "all";
 export function Payments() {
   const w = useWorld(); const panel = useStore((s) => s.panel);
-  const [tab, setTab] = useState<Tab>("needs"); const [picked, setPicked] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>(useSearchParams().get("tab") === "matched" ? "matched" : "needs"); const [picked, setPicked] = useState<string | null>(null);
   const by = useMemo(() => ({ needs: w.payments.filter((p) => p.state === "waiting"), matched: w.payments.filter((p) => p.state === "matched"), parked: w.payments.filter((p) => p.state === "asked" || p.state === "unassigned"), ignored: w.payments.filter((p) => p.state === "ignored"), all: w.payments }), [w]);
   const rows = by[tab]; const sel = panel?.ref ?? picked;
   useListKeys({ ids: rows.map((p) => p.id), selected: sel, onSelect: (id) => { setPicked(id); if (panel) openDecision(id); }, onOpen: openDecision, onConfirm: (id) => { const d = w.decisions.find((x) => x.ref === id); if (d) runPrimary(d); } });
@@ -51,7 +52,7 @@ function DailyMoney() {
   const parts = (d: string) => { const xs = w.payments.filter((p) => p.date === d && p.state !== "ignored"); return [
     { id: "in", name: "matched", v: sum(xs.filter((p) => p.state === "matched"), (p) => p.amount), color: COLORS.in }, { id: "wait", name: "waiting for you", v: sum(xs.filter((p) => p.state !== "matched"), (p) => p.amount), color: COLORS.wait }]; };
   return (
-    <section aria-labelledby="daily" className="sheet mb-4 grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-5 p-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+    <section aria-labelledby="daily" className="sheet arrive mb-4 grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-5 p-5 lg:grid-cols-[220px_minmax(0,1fr)]">
       <div><h2 id="daily" className="text-section font-semibold">Money in the bank</h2><p className="text-muted">1 to 21 December</p>
         <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-4 lg:flex-col"><div><dt className="flex items-center gap-1.5 text-muted"><Dot color={COLORS.in} />Matched</dt><dd className="text-[1.25rem]/8 font-semibold"><Money value={t.matched} /></dd></div><div><dt className="flex items-center gap-1.5 text-muted"><Dot color={COLORS.wait} />Waiting for you</dt><dd className="text-[1.25rem]/8 font-semibold"><Money value={t.waiting} /></dd></div></dl></div>
       <div className="self-end [&_ul]:gap-1 sm:[&_ul]:gap-2"><Chart height={150} label="Bank payments by day" data={days.map((d) => ({ id: d, label: String(Number(d.slice(8))), tip: day(d), parts: parts(d) }))} /><p className="sr-only">Largest day {lakh(Math.max(...days.map((d) => sum(parts(d), (x) => x.v))))}</p></div>
@@ -62,7 +63,7 @@ function DailyMoney() {
 function Slip({ p, on }: { p: PaymentView; on: boolean }) {
   const w = useWorld(); const d = w.decisions.find((x) => x.ref === p.id);
   return (
-    <li data-row={p.id} data-selected={on} className={cn("relative flex flex-col rounded-table border border-dashed bg-surface p-4 shadow-raised transition-colors hover:border-ink", on ? "border-ink" : "border-pencil-line")}>
+    <li data-row={p.id} data-selected={on} className={cn("relative flex flex-col rounded-table border border-dashed bg-surface p-4 shadow-raised lift hover:border-ink", on ? "border-ink" : "border-pencil-line")}>
       <button type="button" aria-label={`Open ${p.note.who}`} onClick={() => openDecision(p.id)} className="absolute inset-0 rounded-table" />
       <span className="flex items-center justify-between gap-2"><span className="text-[0.8125rem] text-muted">{day(p.date)}</span><State p={p} /></span>
       <span className="mt-3 text-[1.25rem]/7 font-semibold">{inr(p.amount)}</span><span className="mt-1 font-medium">{p.note.who}</span><span className="mt-0.5 mb-4 text-[0.8125rem] text-muted">{p.note.reason}</span>

@@ -42,7 +42,7 @@ export function FollowUps() {
 /** The plan as a line from day 0 to the last step. The link opens the editor. */
 function Journey({ plan: p, waiting }: { plan: Plan; waiting: InvoiceView[] }) {
   return (
-    <Link href={`/follow-ups/${p.id}`} className="sheet tap group block p-5 hover:shadow-glass">
+    <Link href={`/follow-ups/${p.id}`} className="sheet lift group block p-5">
       <span className="flex items-center justify-between"><span className="text-section font-semibold">{p.name}</span><span className="flex items-center gap-1 text-[0.8125rem] text-muted group-hover:text-ink">Edit plan<ChevronRight size={15} aria-hidden /></span></span>
       <ol className="mt-5 flex max-md:flex-col max-md:gap-4">{p.steps.map((s, i) => { const n = waiting.filter((x) => x.chase.next?.step.id === s.id).length; return (
         <li key={s.id} className="relative flex-1 max-md:pl-12 md:pr-4">

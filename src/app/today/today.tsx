@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight, ArrowUp, CheckCheck, CircleAlert, Focus, ListChecks, MessageCircle, Play, TrendingUp, Wallet } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, CheckCheck, CircleAlert, Focus, ListChecks, MessageCircle, Play, TrendingUp, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Chip, Money, Reveal } from "@/components/bits";
@@ -37,10 +37,10 @@ export function Today() {
       </div>
 
       <section aria-label="At a glance" className="mt-6 grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
-        <Tile Icon={TrendingUp} name="Expected in December" foot="Bank plus promises"><div className="flex items-end gap-4"><Figure><span data-testid="expected"><Money value={t.expected} /></span></Figure><MoneyLine w={w} axis={false} className="mb-1 h-10 min-w-0 flex-1 max-sm:hidden" /></div></Tile>
-        <Tile Icon={Wallet} name="Matched so far" foot={<Meter share={share / 100}>{share}% of expected</Meter>} className="bg-[#e8f3ec]"><Figure><Money value={t.matched} /></Figure></Tile>
-        <Tile Icon={CircleAlert} tint="text-[#a8660f]" name="Needs you" foot={`${inr(t.waiting)} waiting to match`}><div className="flex items-end justify-between gap-4"><Figure>{n}</Figure><Bars values={asks.map((a) => a / most)} color="#dfb06f" title="The amount behind each decision" /></div></Tile>
-        <Tile Icon={CheckCheck} name="Matched without you" foot={<Meter share={bank.length ? alone.length / bank.length : 0}>of {plural(bank.length, "bank payment")}</Meter>}><Figure>{alone.length}</Figure></Tile>
+        <Tile i={0} tint="#3d74b3" Icon={TrendingUp} href="/replies?tab=promises" name="Expected in December" foot="Bank plus promises"><div className="flex items-end gap-4"><Figure><span data-testid="expected"><Money value={t.expected} /></span></Figure><MoneyLine w={w} axis={false} className="mb-1 h-10 min-w-0 flex-1 max-sm:hidden" /></div></Tile>
+        <Tile i={1} tint="#2a7d55" Icon={Wallet} href="/payments?tab=matched" name="Matched so far" foot={<Meter share={share / 100}>{share}% of expected</Meter>}><Figure><Money value={t.matched} /></Figure></Tile>
+        <Tile i={2} tint="#c9832b" Icon={CircleAlert} onOpen={n > 0 ? () => set({ focus: true, panel: null }) : undefined} name="Needs you" foot={`${inr(t.waiting)} waiting to match`}><div className="flex items-end justify-between gap-4"><Figure>{n}</Figure><Bars values={asks.map((a) => a / most)} color="#dfb06f" title="The amount behind each decision" /></div></Tile>
+        <Tile i={3} tint="#5b6472" Icon={CheckCheck} href="/payments?tab=matched" name="Matched without you" foot={<Meter share={bank.length ? alone.length / bank.length : 0}>of {plural(bank.length, "bank payment")}</Meter>}><Figure>{alone.length}</Figure></Tile>
       </section>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] wide:grid-cols-[minmax(0,2.25fr)_minmax(0,1fr)_minmax(0,1fr)]">
@@ -53,8 +53,18 @@ export function Today() {
   );
 }
 
-function Tile({ Icon, name, foot, tint = "text-pine", className, children }: { Icon: typeof Wallet; name: string; foot: React.ReactNode; tint?: string; className?: string; children: React.ReactNode }) {
-  return <div className={cn("sheet flex min-w-0 flex-col p-4 md:p-5", className)}><h2 className="flex items-center gap-2 leading-5"><Icon size={17} aria-hidden className={cn("shrink-0", tint)} />{name}</h2><div className="mt-auto flex min-h-13 flex-col justify-end pb-1">{children}</div><div className="text-[0.8125rem] text-muted">{foot}</div></div>;
+function Tile({ Icon, name, foot, tint, i, className, children, href, onOpen }: { Icon: typeof Wallet; name: string; tint: string; i: number; href?: string; onOpen?: () => void; foot: React.ReactNode; className?: string; children: React.ReactNode }) {
+  const cover = "after:absolute after:inset-0 after:rounded-table"; const opens = href || onOpen;
+  return (
+    <div style={{ "--tint": tint, "--i": i } as React.CSSProperties} className={cn("sheet wash arrive group relative flex min-w-0 flex-col p-4 md:p-5", opens && "lift", className)}>
+      <h2 className="flex items-center gap-2.5 leading-5">
+        <span aria-hidden className={cn("tap grid size-8 shrink-0 place-items-center rounded-control bg-[color-mix(in_srgb,var(--tint)_14%,white)] text-[color-mix(in_srgb,var(--tint)_80%,black)] max-sm:hidden", opens && "group-hover:bg-ink group-hover:text-white")}><Icon size={17} /></span>
+        {href ? <Link href={href} className={cover}>{name}</Link> : onOpen ? <button type="button" onClick={onOpen} className={cn("text-left", cover)}>{name}</button> : name}
+        {opens && <ArrowUpRight size={16} aria-hidden className="ml-auto shrink-0 -translate-x-1 translate-y-1 text-ink opacity-0 transition duration-200 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 max-sm:hidden" />}
+      </h2>
+      <div className="mt-auto flex min-h-13 flex-col justify-end pb-1">{children}</div><div className="text-[0.8125rem] text-muted">{foot}</div>
+    </div>
+  );
 }
 const Meter = ({ share, children }: { share: number; children: React.ReactNode }) => <span className="flex items-center gap-3"><span className="whitespace-nowrap">{children}</span><span aria-hidden className="h-2 flex-1 overflow-hidden rounded-full bg-pine/15 max-sm:hidden"><span className="block h-full origin-left rounded-full bg-pine transition-transform duration-300 ease-out" style={{ transform: `scaleX(${share})` }} /></span></span>;
 const Figure = ({ children }: { children: React.ReactNode }) => <p className="text-[clamp(1.25rem,5.4vw,1.625rem)]/8 font-semibold tracking-[-0.015em]">{children}</p>;
@@ -63,7 +73,7 @@ const Bars = ({ values, color, title }: { values: number[]; color: string; title
 function Priorities() {
   const w = useWorld(); const [all, setAll] = useState(false); const n = w.decisions.length;
   return (
-    <section aria-labelledby="needs" className="sheet flex flex-col overflow-hidden">
+    <section aria-labelledby="needs" className="sheet arrive [--i:3] flex flex-col overflow-hidden">
       <div className="flex items-center gap-2 px-5 pt-4 pb-2"><ListChecks size={18} aria-hidden className="text-[#a8660f]" /><h2 id="needs" className="flex-1 text-section font-semibold">Today&apos;s priorities</h2>
         {n > 5 && <Button size="sm" variant="ghost" className="-mr-2" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show top 5" : `View all ${n}`}</Button>}</div>
       <DecisionList limit={all ? undefined : 5} />
@@ -78,7 +88,7 @@ function AskCard() {
   const [text, setText] = useState(""); const [asked, setAsked] = useState(FIRST);
   const a = answer(asked, w);
   return (
-    <section aria-labelledby="ask" className="sheet flex flex-col p-5">
+    <section aria-labelledby="ask" className="sheet arrive [--i:5] flex flex-col p-5">
       <div className="flex items-center gap-2"><MessageCircle size={17} aria-hidden className="text-pine" /><h2 id="ask" className="flex-1 text-section font-semibold">Ask ProcWing</h2></div>
       <p className="mt-3 ml-auto w-fit max-w-[85%] rounded-table rounded-br-[4px] bg-[#e8f3ec] px-3 py-2">{asked}</p>
       <div key={asked} aria-live="polite" className="mt-3 animate-fade"><p>{a ? a.sentence : "I can't answer that in this demo. Try asking about disputes, promises or a customer."}</p>
@@ -94,7 +104,7 @@ function AskCard() {
 function Promised() {
   const w = useWorld(); const set = useStore((s) => s.set);
   return (
-    <section aria-label="Update for your manager" className="relative flex min-h-40 flex-col justify-between gap-5 overflow-hidden rounded-table night p-5 text-white">
+    <section aria-label="Update for your manager" className="arrive [--i:6] shadow-raised relative flex min-h-40 flex-col justify-between gap-5 overflow-hidden rounded-table night p-5 text-white">
       <Curves className="absolute inset-0 size-full opacity-25" />
       <p className="relative max-w-[17rem] font-serif text-[1.125rem]/7">{inr(w.totals.promised)} more is promised before the month ends.</p>
       <Button className="relative w-fit border-0" onClick={() => set({ manager: true })}>Copy update for manager<ArrowRight size={15} aria-hidden /></Button>
@@ -114,11 +124,11 @@ function Activity() {
   ].slice(0, 4);
   const mine = [...events].reverse();
   return (
-    <section aria-label="Activity" className="sheet overflow-hidden lg:col-span-2 wide:col-span-3">
+    <section aria-label="Activity" className="sheet arrive [--i:6] overflow-hidden lg:col-span-2 wide:col-span-3">
       <div className="border-b border-line px-2 pt-1"><Tabs label="Activity" value={tab} onChange={setTab} items={[{ id: "agent", label: "What I did" }, { id: "you", label: "Your decisions", count: mine.filter((e) => !e.undone).length || undefined }]} /></div>
       {tab === "agent" ? (
         <ul className="divide-y divide-line">{log.map((l) => (
-          <li key={l.ref}><button type="button" onClick={() => openDecision(l.ref)} className="tap grid w-full grid-cols-[62px_minmax(0,1fr)_auto] items-center gap-x-4 px-5 py-2.5 text-left -outline-offset-2 hover:bg-soft sm:grid-cols-[72px_minmax(0,1fr)_minmax(0,1fr)_84px]"><span className="text-muted">{l.t}</span><span className="truncate font-medium">{l.text}</span><span className="truncate text-muted max-sm:order-4 max-sm:col-start-2">{l.sub}</span><span className="justify-self-end">{l.chip}</span></button></li>
+          <li key={l.ref}><button type="button" onClick={() => openDecision(l.ref)} className="tap grid w-full grid-cols-[62px_minmax(0,1fr)_auto] items-center gap-x-4 px-5 py-2.5 text-left edge -outline-offset-2 hover:bg-soft sm:grid-cols-[72px_minmax(0,1fr)_minmax(0,1fr)_84px]"><span className="text-muted">{l.t}</span><span className="truncate font-medium">{l.text}</span><span className="truncate text-muted max-sm:order-4 max-sm:col-start-2">{l.sub}</span><span className="justify-self-end">{l.chip}</span></button></li>
         ))}</ul>
       ) : mine.length ? (
         <ul className="max-h-[320px] divide-y divide-line overflow-y-auto" data-lenis-prevent>{mine.map((e) => (

@@ -37,7 +37,7 @@ function Backdrop({ clear, left }: { clear: boolean; left: number }) {
 }
 
 function AgentControls({ dark }: { dark?: boolean }) {
-  const cls = cn("w-full justify-start px-3", dark && "text-white/95 hover:bg-white/8 hover:text-white focus-visible:outline-white");
+  const cls = cn("w-full justify-start px-3", dark && "text-white/95 hover:bg-white/12 hover:text-white focus-visible:outline-white");
   const w = useWorld(); const { dispatch, reset } = useStore();
   return (
     <div className="space-y-1">
@@ -98,23 +98,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-control focus:bg-surface focus:px-3 focus:py-2">Skip to content</a>
       <Backdrop clear={today || s.focus} left={n} />
 
-      <nav aria-label="Main" className="fixed inset-y-0 left-0 z-30 hidden w-[13rem] flex-col overflow-hidden night px-3 pt-6 pb-4 text-white lg:flex">
-        <Link href="/today" className="flex items-center gap-2.5 px-3 font-serif text-[1.25rem]/8"><Mark />ProcWing</Link>
+      <nav aria-label="Main" className="fixed inset-y-0 left-0 z-30 hidden w-[13rem] flex-col overflow-hidden border-r border-line bg-surface px-3 pt-6 pb-4 lg:flex">
+        <Link href="/today" className="group flex items-center gap-2.5 px-3 font-serif text-[1.25rem]/8"><span className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><Mark dark /></span>ProcWing</Link>
         <ul className="mt-8 space-y-1">
           {NAV.map(({ href, label, Icon }) => (
-            <li key={href}><Link href={href} aria-current={active(href) ? "page" : undefined} className={cn("tap flex h-11 items-center gap-3 rounded-control px-3 focus-visible:outline-white", active(href) ? "bg-white/12 font-medium text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.08)] [&_svg]:text-[#e6c587]" : "text-white/95 hover:bg-white/7 hover:text-white")}>
-              <Icon size={18} strokeWidth={1.75} aria-hidden /><span className="flex-1">{label}</span>
-              {href === "/today" && <span data-testid="today-count" aria-label={plural(n, "decision")} className={cn("min-w-6 rounded-full px-1.5 text-center text-small leading-5 font-medium", n ? "bg-[#e6c587] text-ink" : "bg-received-bg text-received")}>{n}</span>}
+            <li key={href}><Link href={href} aria-current={active(href) ? "page" : undefined} className={cn("tap group flex h-11 items-center gap-3 rounded-control px-3", active(href) ? "night font-medium text-white shadow-raised" : "edge text-muted hover:bg-soft hover:text-ink")}>
+              <Icon size={18} strokeWidth={1.75} aria-hidden className="transition-transform duration-200 ease-out group-hover:scale-110" /><span className="flex-1 transition-transform duration-200 ease-out group-hover:translate-x-0.5">{label}</span>
+              {href === "/today" && <span data-testid="today-count" aria-label={plural(n, "decision")} className={cn("min-w-6 rounded-full px-1.5 text-center text-small leading-5 font-medium", n ? (active(href) ? "bg-white text-ink" : "bg-ink text-white") : "bg-received-bg text-received")}>{n}</span>}
             </Link></li>
           ))}
         </ul>
-        <svg aria-hidden viewBox="0 0 208 260" className="pointer-events-none absolute inset-x-0 bottom-0 w-full"><path d="M0 60C70 60 90 190 208 150V260H0Z" fill="#fff" opacity=".04" /><path d="M0 60C70 60 90 190 208 150" fill="none" stroke="#d9b878" strokeOpacity=".4" /></svg>
-        <div className="relative mt-auto rounded-table border border-white/12 bg-[#1b1d23] p-1.5 [@media(max-height:560px)]:hidden"><AgentControls dark /></div>
+        <div className="relative mt-auto rounded-table night p-1.5 text-white shadow-raised [@media(max-height:560px)]:hidden"><AgentControls dark /></div>
       </nav>
 
       <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-surface px-4 lg:static lg:mr-7 lg:ml-[14.75rem] lg:h-auto lg:border-0 lg:bg-transparent lg:px-0 lg:pt-5">
         <Link href="/today" className="flex items-center gap-2 font-serif text-section lg:hidden"><Mark dark /><span className="max-sm:sr-only">ProcWing</span></Link>
-        <button type="button" onClick={() => set({ ask: true })} className="tap flex h-10 min-w-0 flex-1 items-center gap-2 rounded-control bg-soft px-3 text-left text-muted hover:text-ink md:max-w-xs lg:border lg:border-[#d9deda] lg:bg-surface lg:shadow-raised">
+        <button type="button" onClick={() => set({ ask: true })} className="tap flex h-10 min-w-0 flex-1 items-center gap-2 rounded-control bg-soft px-3 text-left text-muted hover:text-ink md:max-w-xs lg:border lg:border-[#d9deda] lg:hover:border-ink lg:bg-surface lg:shadow-raised">
           <Search size={16} className="shrink-0" aria-hidden /><span className="flex-1 truncate">Search or ask</span><span className="hidden gap-1 md:flex"><Kbd>Ctrl</Kbd><Kbd>K</Kbd></span></button>
         <span className="ml-auto hidden md:block">Tue, 22 Dec 2026</span>
         <span role="img" aria-label="Signed in as Meera" className="grid size-9 shrink-0 place-items-center rounded-full bg-ink font-medium text-white max-lg:hidden">M</span>

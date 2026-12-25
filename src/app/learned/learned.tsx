@@ -25,7 +25,7 @@ function RuleRow({ rule: r }: { rule: Rule }) {
   const src = r.sourceReplyId ? w.reply[r.sourceReplyId] : undefined; const pay = r.sourcePaymentId ? w.payment[r.sourcePaymentId] : undefined;
   const effect = settled.length ? `${settled.map((x) => `${customerById[x.customerId].short}'s “${x.text}”`).join(", ")} comes back to you, because this rule settled it.` : "";
   return (
-    <li data-rule={r.id} className={cn("sheet flex flex-col p-5", r.isNew && "ring-2 ring-pine/50")}>
+    <li data-rule={r.id} className={cn("sheet arrive flex flex-col p-5", r.isNew && "ring-2 ring-pine/50")}>
       <div className="flex min-h-6 items-center justify-between gap-2"><span className="text-[0.8125rem] text-muted">{r.scope === "all" ? "For everyone" : `For ${customerById[r.scope].name}`}</span>{r.isNew && <Chip tint="received">New today</Chip>}{!r.on && <Chip tint="plain">Off</Chip>}</div>
       <blockquote className="mt-3 line-clamp-2 font-serif text-[1.125rem]/7 break-words text-pine">“{r.quote}”</blockquote>
       <p className={cn("mt-3 font-medium", !r.on && "text-muted")}>{r.text}</p>

@@ -60,7 +60,7 @@ export function Replies() {
   useListKeys({ ids: rows.map((r) => r.id), selected: sel, onSelect: setPicked, onOpen: pick });
   const next = () => { const n = w.decisions.find((d) => d.kind === "reply"); if (n) { setTab("needs"); setPicked(n.ref); } else router.push("/today"); };
   const item = (r: ReplyView) => (
-    <li key={r.id} data-row={r.id} data-selected={sel === r.id}><button type="button" onClick={() => pick(r.id)} aria-current={sel === r.id ? "true" : undefined} className={cn("tap block w-full px-5 py-3 text-left -outline-offset-2", sel === r.id ? "bg-soft" : "hover:bg-soft")}>
+    <li key={r.id} data-row={r.id} data-selected={sel === r.id}><button type="button" onClick={() => pick(r.id)} aria-current={sel === r.id ? "true" : undefined} className={cn("tap edge block w-full px-5 py-3 text-left -outline-offset-2", sel === r.id ? "bg-soft" : "hover:bg-soft")}>
       <span className="flex items-baseline justify-between gap-3"><span className="truncate font-semibold">{r.customer}</span><span className="shrink-0 text-[0.8125rem] text-muted">{day(r.received)}</span></span>
       <span className="mt-0.5 block truncate">“{r.text}”</span>
       <span className="mt-1.5 flex items-center gap-2"><Chip tint={TYPE_TINT[r.now.type]}>{TYPE_NAME[r.now.type]}</Chip><span className="truncate text-[0.8125rem] text-pencil">{r.invoiceIds.join(", ")}: {r.status}</span></span></button></li>
@@ -68,8 +68,8 @@ export function Replies() {
   return (<>
     <PageTitle title="Replies" sub={`I read all ${plural(w.replies.length, "reply", "replies")}. ${by.needs.length ? `${by.needs.length} need you, and ${w.later.length} more can wait.` : "None of them need you right now."}`} />
     <div role="group" aria-label="Filter replies" className="sheet mb-4 flex divide-x divide-line overflow-x-auto [scrollbar-width:none]">{TILES.map(([id, label, color]) => (
-      <button key={id} type="button" aria-pressed={tab === id} onClick={() => { setTab(id); setPicked(null); }} className={cn("tap min-w-[116px] flex-1 px-4 py-3 text-left -outline-offset-2", tab === id ? "bg-ink text-white" : "hover:bg-soft")}>
-        <span className="block text-[1.25rem]/8 font-semibold">{by[id].length}</span><span className={cn("block text-[0.8125rem] whitespace-nowrap", tab === id ? "text-white" : "text-muted")}>{label}</span>
+      <button key={id} type="button" aria-pressed={tab === id} onClick={() => { setTab(id); setPicked(null); }} className={cn("tap group min-w-[116px] flex-1 px-4 py-3 text-left -outline-offset-2", tab === id ? "bg-ink text-white" : "hover:bg-soft")}>
+        <span className="block origin-left text-[1.25rem]/8 font-semibold transition-transform duration-200 ease-out group-hover:scale-110">{by[id].length}</span><span className={cn("block text-[0.8125rem] whitespace-nowrap", tab === id ? "text-white" : "text-muted")}>{label}</span>
         <span aria-hidden className={cn("mt-2.5 block h-1.5 rounded-full", tab === id ? "bg-white/20" : "bg-ink/7")}><span className="grow-x block h-full rounded-full" style={{ width: `${(by[id].length / by.all.length) * 100}%`, background: color }} /></span></button>))}</div>
     <div className="sheet overflow-hidden">
       {tab === "promises" && <PromiseStrip onPick={pick} />}

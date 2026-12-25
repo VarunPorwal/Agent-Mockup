@@ -55,10 +55,10 @@ export function DecisionList({ limit }: { limit?: number }) {
       {rows.map(({ d, leaving }, i) => {
         const on = sel === d.ref && !leaving;
         return (
-          <li key={d.id} data-row={d.ref} data-selected={on} className={cn("relative flex items-center gap-x-3 flex-1 px-5 py-3 transition-colors duration-150 @max-lg:flex-wrap @max-lg:gap-y-2.5", on ? "bg-soft" : "hover:bg-soft/60")}>
+          <li key={d.id} data-row={d.ref} data-selected={on} className={cn("edge group flex items-center gap-x-3 flex-1 px-5 py-3 transition-colors duration-150 @max-lg:flex-wrap @max-lg:gap-y-2.5", on ? "bg-soft" : "hover:bg-soft/60")}>
             <button type="button" aria-label={`Open ${d.who}${d.what ? `, ${d.what}` : ""}`} onClick={() => { setPicked(d.ref); openDecision(d.ref); }} className="absolute inset-0 -outline-offset-2" />
             {/* Pencil to ink: a dashed number turns into a solid tick. */}
-            <span aria-hidden className={cn("pointer-events-none grid size-8 shrink-0 place-items-center rounded-full text-[0.8125rem] font-medium transition-colors duration-300", leaving ? "bg-pine text-white" : "border border-dashed border-pencil-line text-pencil")}>{leaving ? <Check size={16} strokeWidth={2.5} className="animate-pop" /> : i + 1}</span>
+            <span aria-hidden className={cn("pointer-events-none grid size-8 shrink-0 place-items-center rounded-full text-[0.8125rem] font-medium transition-colors duration-200", leaving ? "bg-pine text-white" : "border border-dashed border-pencil-line text-pencil group-hover:border-solid group-hover:border-ink group-hover:bg-ink group-hover:text-white")}>{leaving ? <Check size={16} strokeWidth={2.5} className="animate-pop" /> : i + 1}</span>
             <div className="pointer-events-none min-w-0 flex-1 @max-lg:basis-[calc(100%-44px)]">
               <p className="font-semibold">{d.who}</p>
               <p className="truncate text-[0.8125rem] text-muted">{d.what || `Payment of ${inr(d.amount)}`}</p>

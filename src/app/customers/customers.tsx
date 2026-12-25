@@ -69,9 +69,9 @@ function Overview() {
   ].sort((a, b) => b.v - a.v);
   return (
     <div className="mb-4 grid gap-4 lg:grid-cols-2">
-      <section aria-labelledby="late" className="sheet flex flex-col p-5"><h2 id="late" className="text-section font-semibold">How late is it?</h2><p className="text-muted">Open money by days past the due date</p>
+      <section aria-labelledby="late" className="sheet arrive flex flex-col p-5"><h2 id="late" className="text-section font-semibold">How late is it?</h2><p className="text-muted">Open money by days past the due date</p>
         <div className="mt-auto pt-5"><Chart top height={156} fmt={lakh} label="Open money by days late" data={AGES.map(([label, a, b]) => { const xs = open.filter((i) => i.days >= a && i.days <= b); return { id: label, label, tip: plural(xs.length, "invoice"), parts: [{ id: "open", name: "open", v: sum(xs, (i) => i.open), color: "var(--color-pine)" }] }; })} /></div></section>
-      <section aria-labelledby="why" className="sheet p-5"><h2 id="why" className="text-section font-semibold">What&apos;s holding it up?</h2><p className="mb-3 text-muted">The same money, by where each invoice stands</p><BarRows label="Open money by status" rows={why} /></section>
+      <section aria-labelledby="why" className="sheet arrive [--i:1] p-5"><h2 id="why" className="text-section font-semibold">What&apos;s holding it up?</h2><p className="mb-3 text-muted">The same money, by where each invoice stands</p><BarRows label="Open money by status" rows={why} /></section>
     </div>
   );
 }
