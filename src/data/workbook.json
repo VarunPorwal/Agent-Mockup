@@ -1,0 +1,751 @@
+{
+  "invoices": [
+    {
+      "id": "INV-101",
+      "customer": "Sharma Traders",
+      "contact": "Rakesh Sharma",
+      "invoiceDate": "2026-10-31",
+      "dueDate": "2026-11-30",
+      "amount": 75090
+    },
+    {
+      "id": "INV-102",
+      "customer": "Sharma Traders",
+      "contact": "Rakesh Sharma",
+      "invoiceDate": "2026-10-30",
+      "dueDate": "2026-11-29",
+      "amount": 99040
+    },
+    {
+      "id": "INV-103",
+      "customer": "Kaveri Steel Works",
+      "contact": "Anitha Rao",
+      "invoiceDate": "2026-10-01",
+      "dueDate": "2026-11-30",
+      "amount": 78110
+    },
+    {
+      "id": "INV-104",
+      "customer": "Patel Packaging",
+      "contact": "Hitesh Patel",
+      "invoiceDate": "2026-10-10",
+      "dueDate": "2026-12-09",
+      "amount": 130280
+    },
+    {
+      "id": "INV-105",
+      "customer": "Patel Packaging",
+      "contact": "Hitesh Patel",
+      "invoiceDate": "2026-09-27",
+      "dueDate": "2026-11-26",
+      "amount": 31710
+    },
+    {
+      "id": "INV-106",
+      "customer": "Deccan Agro Exports",
+      "contact": "Suresh Naidu",
+      "invoiceDate": "2026-10-07",
+      "dueDate": "2026-11-21",
+      "amount": 78730
+    },
+    {
+      "id": "INV-107",
+      "customer": "Deccan Agro Exports",
+      "contact": "Suresh Naidu",
+      "invoiceDate": "2026-10-29",
+      "dueDate": "2026-11-28",
+      "amount": 38470
+    },
+    {
+      "id": "INV-108",
+      "customer": "Mehta Logistics",
+      "contact": "Priya Mehta",
+      "invoiceDate": "2026-10-02",
+      "dueDate": "2026-11-01",
+      "amount": 97630
+    },
+    {
+      "id": "INV-109",
+      "customer": "Shree Balaji Polymers",
+      "contact": "Manoj Agarwal",
+      "invoiceDate": "2026-10-01",
+      "dueDate": "2026-11-30",
+      "amount": 449460
+    },
+    {
+      "id": "INV-110",
+      "customer": "Shree Balaji Polymers",
+      "contact": "Manoj Agarwal",
+      "invoiceDate": "2026-10-28",
+      "dueDate": "2026-11-27",
+      "amount": 126100
+    },
+    {
+      "id": "INV-111",
+      "customer": "Shree Balaji Polymers",
+      "contact": "Manoj Agarwal",
+      "invoiceDate": "2026-10-01",
+      "dueDate": "2026-11-30",
+      "amount": 379770
+    },
+    {
+      "id": "INV-112",
+      "customer": "Coastal Cold Chain",
+      "contact": "Joseph Fernandes",
+      "invoiceDate": "2026-09-29",
+      "dueDate": "2026-10-29",
+      "amount": 90960
+    },
+    {
+      "id": "INV-113",
+      "customer": "Coastal Cold Chain",
+      "contact": "Joseph Fernandes",
+      "invoiceDate": "2026-11-02",
+      "dueDate": "2026-12-02",
+      "amount": 400050
+    },
+    {
+      "id": "INV-114",
+      "customer": "Sai Krishna Textiles",
+      "contact": "Lakshmi Reddy",
+      "invoiceDate": "2026-09-29",
+      "dueDate": "2026-11-13",
+      "amount": 505760
+    },
+    {
+      "id": "INV-115",
+      "customer": "Sai Krishna Textiles",
+      "contact": "Lakshmi Reddy",
+      "invoiceDate": "2026-10-09",
+      "dueDate": "2026-12-08",
+      "amount": 197600
+    },
+    {
+      "id": "INV-116",
+      "customer": "Vardhman Auto Components",
+      "contact": "Gurpreet Singh",
+      "invoiceDate": "2026-09-28",
+      "dueDate": "2026-10-28",
+      "amount": 509820
+    },
+    {
+      "id": "INV-117",
+      "customer": "Vardhman Auto Components",
+      "contact": "Gurpreet Singh",
+      "invoiceDate": "2026-10-14",
+      "dueDate": "2026-11-28",
+      "amount": 492020
+    },
+    {
+      "id": "INV-118",
+      "customer": "Vardhman Auto Components",
+      "contact": "Gurpreet Singh",
+      "invoiceDate": "2026-10-21",
+      "dueDate": "2026-12-05",
+      "amount": 209070
+    },
+    {
+      "id": "INV-119",
+      "customer": "Ganga Fertilisers",
+      "contact": "Alok Mishra",
+      "invoiceDate": "2026-10-17",
+      "dueDate": "2026-12-01",
+      "amount": 41500
+    },
+    {
+      "id": "INV-120",
+      "customer": "Ganga Fertilisers",
+      "contact": "Alok Mishra",
+      "invoiceDate": "2026-10-09",
+      "dueDate": "2026-12-08",
+      "amount": 379700
+    },
+    {
+      "id": "INV-121",
+      "customer": "Nilgiri Tea Estates",
+      "contact": "Arun Menon",
+      "invoiceDate": "2026-10-25",
+      "dueDate": "2026-11-24",
+      "amount": 370900
+    },
+    {
+      "id": "INV-122",
+      "customer": "Nilgiri Tea Estates",
+      "contact": "Arun Menon",
+      "invoiceDate": "2026-10-14",
+      "dueDate": "2026-11-28",
+      "amount": 147100
+    },
+    {
+      "id": "INV-123",
+      "customer": "Indus Pharma Distributors",
+      "contact": "Farah Khan",
+      "invoiceDate": "2026-10-12",
+      "dueDate": "2026-11-11",
+      "amount": 54010
+    },
+    {
+      "id": "INV-124",
+      "customer": "Indus Pharma Distributors",
+      "contact": "Farah Khan",
+      "invoiceDate": "2026-11-02",
+      "dueDate": "2026-12-02",
+      "amount": 61530
+    },
+    {
+      "id": "INV-125",
+      "customer": "Indus Pharma Distributors",
+      "contact": "Farah Khan",
+      "invoiceDate": "2026-10-07",
+      "dueDate": "2026-11-21",
+      "amount": 97880
+    },
+    {
+      "id": "INV-126",
+      "customer": "Konkan Seafoods",
+      "contact": "Vinayak Sawant",
+      "invoiceDate": "2026-10-27",
+      "dueDate": "2026-11-26",
+      "amount": 595500
+    },
+    {
+      "id": "INV-127",
+      "customer": "Konkan Seafoods",
+      "contact": "Vinayak Sawant",
+      "invoiceDate": "2026-10-08",
+      "dueDate": "2026-12-07",
+      "amount": 474070
+    },
+    {
+      "id": "INV-128",
+      "customer": "Rajdhani Electricals",
+      "contact": "Sanjay Gupta",
+      "invoiceDate": "2026-10-14",
+      "dueDate": "2026-11-13",
+      "amount": 51140
+    },
+    {
+      "id": "INV-129",
+      "customer": "Rajdhani Electricals",
+      "contact": "Sanjay Gupta",
+      "invoiceDate": "2026-11-02",
+      "dueDate": "2026-12-02",
+      "amount": 38680
+    },
+    {
+      "id": "INV-130",
+      "customer": "Mysore Spices Co",
+      "contact": "Kavya Shetty",
+      "invoiceDate": "2026-10-02",
+      "dueDate": "2026-11-16",
+      "amount": 103260
+    },
+    {
+      "id": "INV-131",
+      "customer": "Mysore Spices Co",
+      "contact": "Kavya Shetty",
+      "invoiceDate": "2026-11-07",
+      "dueDate": "2026-12-07",
+      "amount": 279770
+    },
+    {
+      "id": "INV-132",
+      "customer": "Trident Hardware Mart",
+      "contact": "Imran Shaikh",
+      "invoiceDate": "2026-10-08",
+      "dueDate": "2026-12-07",
+      "amount": 584590
+    },
+    {
+      "id": "INV-133",
+      "customer": "Trident Hardware Mart",
+      "contact": "Imran Shaikh",
+      "invoiceDate": "2026-10-02",
+      "dueDate": "2026-12-01",
+      "amount": 35950
+    },
+    {
+      "id": "INV-134",
+      "customer": "Trident Hardware Mart",
+      "contact": "Imran Shaikh",
+      "invoiceDate": "2026-10-11",
+      "dueDate": "2026-11-25",
+      "amount": 131660
+    },
+    {
+      "id": "INV-135",
+      "customer": "Bharat Glass Industries",
+      "contact": "Deepak Joshi",
+      "invoiceDate": "2026-09-22",
+      "dueDate": "2026-10-22",
+      "amount": 420180
+    },
+    {
+      "id": "INV-136",
+      "customer": "Bharat Glass Industries",
+      "contact": "Deepak Joshi",
+      "invoiceDate": "2026-10-25",
+      "dueDate": "2026-11-24",
+      "amount": 63890
+    },
+    {
+      "id": "INV-137",
+      "customer": "Eastern Jute Mills",
+      "contact": "Subhashis Das",
+      "invoiceDate": "2026-10-23",
+      "dueDate": "2026-12-07",
+      "amount": 235980
+    },
+    {
+      "id": "INV-138",
+      "customer": "Eastern Jute Mills",
+      "contact": "Subhashis Das",
+      "invoiceDate": "2026-10-18",
+      "dueDate": "2026-12-02",
+      "amount": 106300
+    },
+    {
+      "id": "INV-139",
+      "customer": "Annapurna Foods",
+      "contact": "Meena Iyer",
+      "invoiceDate": "2026-11-10",
+      "dueDate": "2026-12-10",
+      "amount": 415450
+    },
+    {
+      "id": "INV-140",
+      "customer": "Annapurna Foods",
+      "contact": "Meena Iyer",
+      "invoiceDate": "2026-09-23",
+      "dueDate": "2026-10-23",
+      "amount": 293330
+    },
+    {
+      "id": "INV-141",
+      "customer": "Annapurna Foods",
+      "contact": "Meena Iyer",
+      "invoiceDate": "2026-10-14",
+      "dueDate": "2026-11-28",
+      "amount": 563460
+    },
+    {
+      "id": "INV-142",
+      "customer": "Highway Freight Carriers",
+      "contact": "Ramesh Yadav",
+      "invoiceDate": "2026-09-30",
+      "dueDate": "2026-10-30",
+      "amount": 266250
+    },
+    {
+      "id": "INV-143",
+      "customer": "Highway Freight Carriers",
+      "contact": "Ramesh Yadav",
+      "invoiceDate": "2026-11-02",
+      "dueDate": "2026-12-02",
+      "amount": 86610
+    }
+  ],
+  "replies": [
+    {
+      "customer": "Sharma Traders",
+      "invoices": [
+        "INV-101"
+      ],
+      "text": "Hi, we will release the payment for INV-101 by 30th December. Please bear with us."
+    },
+    {
+      "customer": "Sharma Traders",
+      "invoices": [
+        "INV-102"
+      ],
+      "text": "Will clear this along with the other one."
+    },
+    {
+      "customer": "Kaveri Steel Works",
+      "invoices": [
+        "INV-103"
+      ],
+      "text": "We have not processed INV-103 because 2 of the 10 coils delivered were damaged. Please raise a credit note for the damaged quantity and we will clear the balance."
+    },
+    {
+      "customer": "Kaveri Steel Works",
+      "invoices": [
+        "INV-103"
+      ],
+      "text": "Already paid, please check your account."
+    },
+    {
+      "customer": "Patel Packaging",
+      "invoices": [
+        "INV-104"
+      ],
+      "text": "Payment done yesterday via NEFT. UTR: HDFCN52026122104471. Please check."
+    },
+    {
+      "customer": "Patel Packaging",
+      "invoices": [
+        "INV-105"
+      ],
+      "text": "Can you resend the invoice copy? We can't find it in our system."
+    },
+    {
+      "customer": "Deccan Agro Exports",
+      "invoices": [
+        "INV-106"
+      ],
+      "text": "The rate on INV-106 does not match our PO. PO says Rs 48/kg, invoice is at Rs 52/kg. Please send a revised invoice."
+    },
+    {
+      "customer": "Deccan Agro Exports",
+      "invoices": [
+        "INV-107"
+      ],
+      "text": "We'll pay Rs 20,000 this Friday and the rest by mid-January."
+    },
+    {
+      "customer": "Mehta Logistics",
+      "invoices": [
+        "INV-108"
+      ],
+      "text": "Thanks for the reminder. Forwarding to our finance team."
+    },
+    {
+      "customer": "Mehta Logistics",
+      "invoices": [
+        "INV-108"
+      ],
+      "text": "I am out of office until 2nd January with limited access to email."
+    },
+    {
+      "customer": "Shree Balaji Polymers",
+      "invoices": [
+        "INV-109",
+        "INV-110",
+        "INV-111"
+      ],
+      "text": "Sir, all three invoices are approved. Payment will be done in next payment run on 5th Jan."
+    },
+    {
+      "customer": "Coastal Cold Chain",
+      "invoices": [
+        "INV-112"
+      ],
+      "text": "This was paid on 18 Nov itself. Attaching screenshot."
+    },
+    {
+      "customer": "Coastal Cold Chain",
+      "invoices": [
+        "INV-113"
+      ],
+      "text": "Temperature logs show the reefer was above -18°C for 6 hours during transit. We are holding payment until this is resolved."
+    },
+    {
+      "customer": "Sai Krishna Textiles",
+      "invoices": [
+        "INV-114"
+      ],
+      "text": "Payment kal tak ho jayega. Sorry for the delay."
+    },
+    {
+      "customer": "Sai Krishna Textiles",
+      "invoices": [
+        "INV-115"
+      ],
+      "text": "Please send this to our new AP email: payables@saikrishnatex.example.com. The old one is not monitored."
+    },
+    {
+      "customer": "Vardhman Auto Components",
+      "invoices": [
+        "INV-116"
+      ],
+      "text": "This invoice is not on our books. We never received the GRN for this delivery. Please share the signed delivery challan."
+    },
+    {
+      "customer": "Vardhman Auto Components",
+      "invoices": [
+        "INV-117"
+      ],
+      "text": "Will be paid on 31st."
+    },
+    {
+      "customer": "Vardhman Auto Components",
+      "invoices": [
+        "INV-118"
+      ],
+      "text": "Noted."
+    },
+    {
+      "customer": "Ganga Fertilisers",
+      "invoices": [
+        "INV-119"
+      ],
+      "text": "We have deducted TDS of 2% and paid the balance Rs 40,670 on 15 Dec."
+    },
+    {
+      "customer": "Ganga Fertilisers",
+      "invoices": [
+        "INV-120"
+      ],
+      "text": "Our MD is travelling. Cheque will be signed once he is back next week."
+    },
+    {
+      "customer": "Nilgiri Tea Estates",
+      "invoices": [
+        "INV-121"
+      ],
+      "text": "Paid Rs 2,00,000 against INV-121 today. Balance will follow by month end."
+    },
+    {
+      "customer": "Nilgiri Tea Estates",
+      "invoices": [
+        "INV-122"
+      ],
+      "text": "Who is this? Please stop emailing this address."
+    },
+    {
+      "customer": "Indus Pharma Distributors",
+      "invoices": [
+        "INV-123"
+      ],
+      "text": "Short shipment. We ordered 500 units and received 460. Please correct the invoice to 460 units."
+    },
+    {
+      "customer": "Indus Pharma Distributors",
+      "invoices": [
+        "INV-124"
+      ],
+      "text": "Payment processed. Should reflect in 2-3 working days."
+    },
+    {
+      "customer": "Indus Pharma Distributors",
+      "invoices": [
+        "INV-125"
+      ],
+      "text": "Can we get 15 more days on this one? Cash flow is tight this month."
+    },
+    {
+      "customer": "Konkan Seafoods",
+      "invoices": [
+        "INV-126"
+      ],
+      "text": "We will pay once our buyer in Dubai pays us. Expecting that in January."
+    },
+    {
+      "customer": "Konkan Seafoods",
+      "invoices": [
+        "INV-127"
+      ],
+      "text": "Ok"
+    },
+    {
+      "customer": "Rajdhani Electricals",
+      "invoices": [
+        "INV-128"
+      ],
+      "text": "Paid. UTR ICICR52026120998812."
+    },
+    {
+      "customer": "Rajdhani Electricals",
+      "invoices": [
+        "INV-129"
+      ],
+      "text": "Please talk to Mr. Verma for this, he handles payments now. His number is 98xxxxxx21."
+    },
+    {
+      "customer": "Mysore Spices Co",
+      "invoices": [
+        "INV-130"
+      ],
+      "text": "This invoice was already settled against the advance we paid in October. Please check your ledger."
+    },
+    {
+      "customer": "Mysore Spices Co",
+      "invoices": [
+        "INV-131"
+      ],
+      "text": "Will pay on 2nd Jan for sure."
+    },
+    {
+      "customer": "Trident Hardware Mart",
+      "invoices": [
+        "INV-132",
+        "INV-133",
+        "INV-134"
+      ],
+      "text": "Hi team, we have released Rs 1,67,610 today. Remaining by end of January."
+    },
+    {
+      "customer": "Bharat Glass Industries",
+      "invoices": [
+        "INV-135"
+      ],
+      "text": "There is a pending credit note of Rs 35,000 from your side for the broken sheets in September. Adjust that and we will pay the balance."
+    },
+    {
+      "customer": "Bharat Glass Industries",
+      "invoices": [
+        "INV-136"
+      ],
+      "text": "Received your reminder. We will check and revert."
+    },
+    {
+      "customer": "Eastern Jute Mills",
+      "invoices": [
+        "INV-137"
+      ],
+      "text": "Thank you for your email. This is an automated response. Your query has been logged with ticket number EJM-44817."
+    },
+    {
+      "customer": "Eastern Jute Mills",
+      "invoices": [
+        "INV-138"
+      ],
+      "text": "Payment for INV-138 is scheduled for 24th December."
+    },
+    {
+      "customer": "Annapurna Foods",
+      "invoices": [
+        "INV-139"
+      ],
+      "text": "We are disputing the freight charges added on this invoice. Freight was supposed to be on your account as per our agreement."
+    },
+    {
+      "customer": "Annapurna Foods",
+      "invoices": [
+        "INV-140"
+      ],
+      "text": "Sorry for the delay. Paying this week."
+    },
+    {
+      "customer": "Annapurna Foods",
+      "invoices": [
+        "INV-141"
+      ],
+      "text": "Paid."
+    },
+    {
+      "customer": "Highway Freight Carriers",
+      "invoices": [
+        "INV-142"
+      ],
+      "text": "Unsubscribe"
+    },
+    {
+      "customer": "Highway Freight Carriers",
+      "invoices": [
+        "INV-143"
+      ],
+      "text": "We will pay Rs 50,000 on 28th December and close the balance on 10th January."
+    }
+  ],
+  "payments": [
+    {
+      "date": "2026-12-02",
+      "narration": "NEFT CR-HDFC0001234-SHARMA TRADERS-INV101 102",
+      "ref": "N3362026120211",
+      "amount": 174130
+    },
+    {
+      "date": "2026-12-03",
+      "narration": "IMPS 7781 SRI VENKATESWARA ENT",
+      "ref": "IMPS33781902",
+      "amount": 58000
+    },
+    {
+      "date": "2026-12-04",
+      "narration": "INT CREDIT SB QTR",
+      "ref": "",
+      "amount": 412
+    },
+    {
+      "date": "2026-12-05",
+      "narration": "CHQ DEP 004512 CLG",
+      "ref": "CLG004512",
+      "amount": 379700
+    },
+    {
+      "date": "2026-12-08",
+      "narration": "NEFT CR-CCC LOGISTICS PVT LTD",
+      "ref": "N3420261208555",
+      "amount": 90960
+    },
+    {
+      "date": "2026-12-09",
+      "narration": "NEFT CR-ICIC0000456-RAJDHANI ELECTRICALS",
+      "ref": "ICICR52026120998812",
+      "amount": 51140
+    },
+    {
+      "date": "2026-12-11",
+      "narration": "RTGS CR-GANGA FERT LTD",
+      "ref": "RTGSR52026121150213",
+      "amount": 40670
+    },
+    {
+      "date": "2026-12-12",
+      "narration": "NEFT CR-DECCAN AGRO EXP",
+      "ref": "N3462026121277",
+      "amount": 20000
+    },
+    {
+      "date": "2026-12-14",
+      "narration": "UPI/NILGIRI TEA/PART PMT",
+      "ref": "UPI634512998",
+      "amount": 200000
+    },
+    {
+      "date": "2026-12-15",
+      "narration": "NEFT CR-BHARAT GLASS IND-NET OF CN",
+      "ref": "N3492026121540",
+      "amount": 385180
+    },
+    {
+      "date": "2026-12-16",
+      "narration": "NEFT CR-INDUS PHARMA DIST",
+      "ref": "N3502026121633",
+      "amount": 61530
+    },
+    {
+      "date": "2026-12-17",
+      "narration": "NEFT CR-TRIDENT HW MART",
+      "ref": "N3512026121708",
+      "amount": 167610
+    },
+    {
+      "date": "2026-12-18",
+      "narration": "NEFT CR-ANNAPURNA F&B PVT LTD",
+      "ref": "N3522026121821",
+      "amount": 563460
+    },
+    {
+      "date": "2026-12-18",
+      "narration": "IMPS MEHTA",
+      "ref": "IMPS35299817",
+      "amount": 50000
+    },
+    {
+      "date": "2026-12-19",
+      "narration": "NEFT CR-HIGHWAY FRT CARRIERS",
+      "ref": "N3532026121917",
+      "amount": 50000
+    },
+    {
+      "date": "2026-12-21",
+      "narration": "NEFT CR-HDFCN52026122104471-PATEL PACKAG",
+      "ref": "HDFCN52026122104471",
+      "amount": 130280
+    },
+    {
+      "date": "2026-12-21",
+      "narration": "RTGS CR-KONKAN SEAFOODS PVT",
+      "ref": "RTGSR52026122130001",
+      "amount": 595500
+    },
+    {
+      "date": "2026-12-21",
+      "narration": "NEFT CR-SAI KRISHNA TEX",
+      "ref": "N3552026122140",
+      "amount": 505760
+    }
+  ]
+}
