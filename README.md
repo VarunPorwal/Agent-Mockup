@@ -19,7 +19,7 @@ Import this repository at vercel.com/new and press Deploy. No settings or enviro
 
 ## The 3-minute walkthrough
 
-1. **Today:** 12 decisions, the fog, and ₹42,93,140 expected in December.
+1. **Today:** top five of 12 decisions, December progress, and ₹42,93,140 expected in December.
 2. **Trident:** open it, hover the reasons, choose "Split it myself", confirm. Pencil turns to ink and the expected total doesn't move.
 3. **"Noted."** from Vardhman: mark it "Just an acknowledgement", then "Always for everyone". Konkan's "Ok" is settled too.
 4. **Learned:** the new rule is at the top, with the reply it came from.
