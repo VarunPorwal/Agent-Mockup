@@ -54,7 +54,7 @@ export function MoneyLine({ w, className, axis = true }: { w: World; className?:
         </svg>
         {[n, 30].map((i) => <span key={i} aria-hidden className="absolute size-2.5 -translate-1/2 rounded-full ring-2 ring-surface" style={{ left: `${x(i)}%`, top: `${y(pts[i].v)}%`, background: i === n ? COLORS.in : COLORS.promise }} />)}
         {p && at !== null && <><span aria-hidden className="absolute inset-y-0 w-px bg-ink/30" style={{ left: `${x(at)}%` }} />
-          <span className="pointer-events-none absolute -top-2 z-1 -translate-y-full rounded-control bg-ink px-2.5 py-1.5 text-small whitespace-nowrap text-white" style={at > 15 ? { right: `${100 - x(at)}%` } : { left: `${x(at)}%` }}><strong className="font-semibold">{inr(p.v)}</strong> by {day(p.d)}{p.real ? "" : ", promised"}</span></>}
+          <span className="pointer-events-none absolute -top-2 z-1 -translate-y-full rounded-control bg-side px-2.5 py-1.5 text-small whitespace-nowrap text-white" style={at > 15 ? { right: `${100 - x(at)}%` } : { left: `${x(at)}%` }}><strong className="font-semibold">{inr(p.v)}</strong> by {day(p.d)}{p.real ? "" : ", promised"}</span></>}
       </div>
       {axis && <div className="relative mt-1.5 h-4 text-small text-muted"><span className="absolute left-0">1 Dec</span><span className="absolute -translate-x-1/2" style={{ left: `${x(n)}%` }}>21 Dec</span><span className="absolute right-0">31 Dec</span></div>}
     </div>
@@ -76,7 +76,7 @@ export function Columns({ data, label, height = 120, top, fmt = inr }: { data: C
             {t > 0 && <span className="grow-y mx-auto flex w-full max-w-11 flex-col-reverse gap-0.5" style={{ height: `${Math.max(4, (t / max) * 100)}%`, animationDelay: `${i * 10}ms` }}>{live.map((p, k) => <span key={p.id} className={cn("w-full transition-opacity", k === live.length - 1 && "rounded-t-[4px]", on && on !== c.id && "opacity-50")} style={{ flex: `${p.v} 0 0`, background: p.color }} />)}</span>}
           </span>
           <span aria-hidden className={cn("mt-1.5 flex w-full min-w-0 justify-center text-small whitespace-nowrap text-muted", data.length > 12 && i % 5 && "max-sm:invisible")}>{c.label}</span>
-          {on === c.id && t > 0 && <span className={cn("pointer-events-none absolute bottom-full z-2 mb-1 rounded-control bg-ink px-2.5 py-1.5 text-small whitespace-nowrap text-white", i < data.length / 2 ? "left-0" : "right-0")}>{c.tip && <span className="block text-white/90">{c.tip}</span>}{live.map((p) => <span key={p.id} className="flex items-center gap-1.5"><span className="size-2 rounded-[2px]" style={{ background: p.color }} /><strong className="font-semibold">{fmt(p.v)}</strong> {p.name}</span>)}</span>}
+          {on === c.id && t > 0 && <span className={cn("pointer-events-none absolute bottom-full z-2 mb-1 rounded-control bg-side px-2.5 py-1.5 text-small whitespace-nowrap text-white", i < data.length / 2 ? "left-0" : "right-0")}>{c.tip && <span className="block text-white/90">{c.tip}</span>}{live.map((p) => <span key={p.id} className="flex items-center gap-1.5"><span className="size-2 rounded-[2px]" style={{ background: p.color }} /><strong className="font-semibold">{fmt(p.v)}</strong> {p.name}</span>)}</span>}
         </li>); })}
     </ul>
   );

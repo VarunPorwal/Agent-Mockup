@@ -33,7 +33,7 @@ export function StartDialog() {
       <div className="grid gap-3 sm:grid-cols-2">
         <div><span className="text-small text-muted">Who</span>
           <div className="mt-1 flex rounded-control border border-line p-0.5">{(["preset", "group", "customer", "invoice"] as const).filter((x) => x !== "preset" || preset).map((x) => (
-            <button key={x} type="button" aria-pressed={by === x} onClick={() => setBy(x)} className={cn("tap h-8 flex-1 rounded-[4px] px-1 text-[0.8125rem]", by === x ? "bg-ink font-medium text-white" : "text-muted hover:text-ink")}>{x === "preset" ? "Selected" : x === "group" ? "A group" : x === "customer" ? "Customer" : "Invoice"}</button>))}</div>
+            <button key={x} type="button" aria-pressed={by === x} onClick={() => setBy(x)} className={cn("tap h-8 flex-1 rounded-[4px] px-1 text-[0.8125rem]", by === x ? "bg-side font-medium text-white" : "text-muted hover:text-ink")}>{x === "preset" ? "Selected" : x === "group" ? "A group" : x === "customer" ? "Customer" : "Invoice"}</button>))}</div>
         </div>
         <label className="text-small text-muted">Plan<select className={cn(inputClass, "mt-1")} value={planId} onChange={(e) => setPlan(e.target.value)}>{w.plans.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
       </div>

@@ -13,7 +13,7 @@ export function Tabs<T extends string>({ value, onChange, items, label }: { valu
     <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
       {items.map((t, i) => (
         <button key={t.id} type="button" role="tab" aria-selected={value === t.id} tabIndex={value === t.id ? 0 : -1} onClick={() => onChange(t.id)} onKeyDown={(e) => move(e, i)}
-          className={cn("tap relative flex h-11 shrink-0 items-center gap-1.5 px-3 text-body whitespace-nowrap -outline-offset-2 after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:transition-transform after:duration-150", value === t.id ? "font-medium text-ink after:bg-ink" : "text-muted after:scale-x-0 after:bg-ink hover:text-ink")}>
+          className={cn("tap relative flex h-11 shrink-0 items-center gap-1.5 px-3 text-body whitespace-nowrap -outline-offset-2 after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:transition-transform after:duration-150", value === t.id ? "font-medium text-ink after:bg-side" : "text-muted after:scale-x-0 after:bg-side hover:text-ink")}>
           {t.label}{t.count !== undefined && <span className={value === t.id ? "text-ink" : "text-muted"}>{t.count}</span>}
         </button>
       ))}

@@ -2,7 +2,7 @@ import { cn } from "@/lib/format";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const styles: Record<Variant, string> = {
-  primary: "bg-ink text-white hover:bg-[#2f333d] active:scale-[.97]",
+  primary: "bg-side text-white hover:bg-[#23426a] active:scale-[.97]",
   secondary: "border border-[#d0d4da] bg-surface text-ink hover:border-pencil-line hover:bg-soft active:scale-[.97]",
   ghost: "text-muted hover:bg-ink/6 hover:text-ink",
   danger: "text-problem hover:bg-problem-bg",

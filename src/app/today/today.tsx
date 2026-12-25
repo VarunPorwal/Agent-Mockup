@@ -86,7 +86,7 @@ function AskCard() {
         {a && a.rows.length > 3 && <button type="button" className="mt-1 text-[0.8125rem] text-muted hover:text-ink hover:underline" onClick={() => set({ ask: true })}>{a.rows.length - 3} more in Ask</button>}</div>
       <form className="mt-4 flex items-center gap-2 rounded-full border border-line bg-surface py-1 pr-1 pl-4 focus-within:border-promised" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { setAsked(text.trim()); setText(""); } }}>
         <input aria-label="Ask a question" placeholder="Ask anything" value={text} onChange={(e) => setText(e.target.value)} className="h-8 min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted" />
-        <button type="submit" aria-label="Ask" className="tap grid size-8 place-items-center rounded-full bg-ink text-white hover:bg-[#2f333d]"><ArrowUp size={16} /></button></form>
+        <button type="submit" aria-label="Ask" className="tap grid size-8 place-items-center rounded-full bg-side text-white hover:bg-[#23426a]"><ArrowUp size={16} /></button></form>
     </section>
   );
 }

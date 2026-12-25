@@ -7,7 +7,7 @@
   --color-surface: #ffffff;
   --color-page: #f5f6f7;
   --color-soft: #f4f5f6;
-  --color-side: #111317;
+  --color-side: #162c48;
   --color-pine: #1f6b4c;
   /* Chart colours, checked for colour blindness in this order. */
   --color-c-in: #2a7d55;
@@ -73,8 +73,8 @@ html.lenis { height: auto; }
   border-radius: var(--radius-table);
   box-shadow: 0 0 0 1px rgba(15, 18, 26, 0.08), var(--shadow-raised);
 }
-/* The one deep colour: black, lit softly from the top. */
-@utility night { background: radial-gradient(130% 55% at 0% 0%, #2c2f37 0%, transparent 70%), linear-gradient(180deg, #17191e 0%, #0b0c0f 100%); }
+/* The one deep colour: corporate navy, lit softly from the top. */
+@utility night { background: radial-gradient(130% 55% at 0% 0%, #34557d 0%, transparent 70%), linear-gradient(180deg, #1d3757 0%, #10233b 100%); }
 /* Pencil: grey, hatched and dashed. Ink: solid and dark. */
 @utility hatch {
   background-color: var(--color-pencil-fill);
