@@ -103,11 +103,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       <nav aria-label="Main" className="fixed inset-y-0 left-0 z-30 hidden w-[13rem] flex-col overflow-hidden border-r border-line bg-surface px-3 pt-6 pb-4 lg:flex">
         <Link href="/today" className="group flex items-center gap-2.5 px-3 font-serif text-[1.25rem]/8"><span className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><Mark dark /></span>ProcWing</Link>
-        <div className="mt-6 space-y-5">{GROUPS.map(([group, items]) => (
+        <div className="mt-7 space-y-7">{GROUPS.map(([group, items]) => (
           <div key={group}>
-            <p id={`nav-${group}`} className="px-3 pb-1.5 text-small font-medium text-muted">{group}</p>
-            <ul aria-labelledby={`nav-${group}`} className="space-y-0.5">{items.map(({ href, label, Icon }) => (
-              <li key={href}><Link href={href} aria-current={active(href) ? "page" : undefined} className={cn("tap group flex h-9 items-center gap-3 rounded-control px-3", active(href) ? "night font-medium text-white shadow-raised" : "edge text-muted hover:bg-soft hover:text-ink")}>
+            <p id={`nav-${group}`} className="px-3 pb-2.5 text-small font-medium text-muted">{group}</p>
+            <ul aria-labelledby={`nav-${group}`} className="space-y-1.5">{items.map(({ href, label, Icon }) => (
+              <li key={href}><Link href={href} aria-current={active(href) ? "page" : undefined} className={cn("tap group flex h-10 items-center gap-3 rounded-control px-3", active(href) ? "night font-medium text-white shadow-raised" : "edge text-muted hover:bg-soft hover:text-ink")}>
               <Icon size={18} strokeWidth={1.75} aria-hidden className="transition-transform duration-200 ease-out group-hover:scale-110" /><span className="flex-1 transition-transform duration-200 ease-out group-hover:translate-x-0.5">{label}</span>
               {href === "/today" && <span data-testid="today-count" aria-label={plural(n, "decision")} className={cn("min-w-6 rounded-full px-1.5 text-center text-small leading-5 font-medium", n ? (active(href) ? "bg-white text-ink" : "bg-ink text-white") : "bg-received-bg text-received")}>{n}</span>}
             </Link></li>))}</ul>
